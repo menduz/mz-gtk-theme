@@ -48,6 +48,7 @@ nix build .#luna
 | `windows-classic`  | the gray scheme of Windows 95 and 98        |
 | `windows-standard` | the scheme of Windows 2000 and XP           |
 | `dark`             | "Dusk Red", the dark scheme of this theme   |
+| `teal-dark`        | the dark scheme for `teal`                  |
 | `luna`             | Luna, the blue scheme of Windows XP         |
 | `luna-silver`      | Luna (Silver)                               |
 | `luna-olive`       | Luna (Olive Green)                          |

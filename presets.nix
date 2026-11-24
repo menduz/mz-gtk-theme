@@ -100,6 +100,31 @@
     desktop = "#29272b";
   };
 
+  # The dark scheme for "teal": the colors of "dark" with 20 more chroma
+  # (LCh), so its grays become teal. Pure grays (the text, the border) do
+  # not change. The 3D edges and the disabled text have the same change, so
+  # the build does not calculate them from bgcolor. The desktop of "dark"
+  # has a violet tint, thus it becomes violet.
+  teal-dark = {
+    bgcolor = "#003c41";
+    fgcolor = "#dddddd";
+    border = "#060606";
+    selectedbg = "#008b90";
+    selectedtext = "#ffffff";
+    activetitle = "#008b90";
+    activetitle1 = "#008b90";
+    activetitletext = "#ffffff";
+    inactivetitle = "#005155";
+    inactivetitletext = "#8d8d8d";
+    basecolor = "#002d48";
+    basefg = "#dddddd";
+    buttonscolor = "#dddddd";
+    desktop = "#331c54";
+    highlight = "#00666a";
+    shadow = "#002c32";
+    disabledfg = "#01979a";
+  };
+
   # The other classic schemes of Windows XP, in alphabetical order.
   # Windows XP "Brick".
   brick = {
