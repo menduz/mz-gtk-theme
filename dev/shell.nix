@@ -30,7 +30,11 @@ let
       shift || true
 
       theme=$(nix build --no-link --print-out-paths ".#$preset")
-      name=$(basename "$theme"/share/themes/*)
+      # The package of a preset with a dark scheme holds <name>, and
+      # <name>-light, <name>-dark and <name>-contrast. The first name in
+      # the order of the shell is <name>, the theme with all the schemes.
+      themes=("$theme"/share/themes/*)
+      name=$(basename "''${themes[0]}")
 
       export XDG_DATA_DIRS="$theme/share''${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
       export GTK_THEME=$name

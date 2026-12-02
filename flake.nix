@@ -28,23 +28,39 @@
         }
         .${preset} or "win-classic-${preset}";
 
-      # The schemes that the screenshots show.
+      # The schemes that the screenshots show. The first two are also the
+      # light and the dark scheme of the icon sheets.
       shown = [
         "windows-standard"
         "dark"
       ];
 
+      # The presets with a light and a dark scheme. The screenshots show the
+      # desktop with the two schemes of each one.
+      pairs = lib.filter (preset: presets ? "${preset}-dark") (lib.attrNames presets);
+
       winLibFor = pkgs: pkgs.callPackage ./lib.nix { };
 
-      # One package for each preset: one scheme.
+      # One package for each preset: one scheme. A preset <name> with a preset
+      # <name>-dark gives a theme with the two schemes: <name> is the light
+      # scheme and <name>-dark is the dark scheme.
       themesFor =
         pkgs:
         lib.mapAttrs (
           preset: colors:
-          (winLibFor pkgs).mkScheme {
-            inherit colors;
-            name = themeName preset;
-          }
+          if presets ? "${preset}-dark" then
+            (winLibFor pkgs).mkThemeFrom {
+              name = themeName preset;
+              colorSchemes = {
+                light.preset = preset;
+                dark.preset = "${preset}-dark";
+              };
+            }
+          else
+            (winLibFor pkgs).mkScheme {
+              inherit colors;
+              name = themeName preset;
+            }
         ) presets;
 
       # The icon sheets show the icons of the light scheme and of the dark
@@ -85,6 +101,15 @@
           shots = pkgs.callPackage ./dev/screenshots.nix {
             themes = lib.listToAttrs (
               map (preset: lib.nameValuePair (themeName preset) themes.${preset}) shown
+            );
+            desktopThemes = lib.listToAttrs (
+              lib.concatMap (
+                preset:
+                map (scheme: lib.nameValuePair "${themeName preset}-${scheme}" themes.${preset}) [
+                  "light"
+                  "dark"
+                ]
+              ) pairs
             );
             update-icon-sheets = icons.update;
           };

@@ -39,36 +39,42 @@ Build one preset with its name:
 nix build .#luna
 ```
 
-| Preset             | Windows scheme                              |
-| ------------------ | ------------------------------------------- |
-| `windows-classic`  | the gray scheme of Windows 95 and 98        |
-| `windows-standard` | the scheme of Windows 2000 and XP           |
-| `dark`             | "Dusk Red", the dark scheme of this theme   |
-| `teal-dark`        | the dark scheme for `teal`                  |
-| `luna`             | Luna, the blue scheme of Windows XP         |
-| `luna-silver`      | Luna (Silver)                               |
-| `luna-olive`       | Luna (Olive Green)                          |
-| `brick`            | classic scheme "Brick"                      |
-| `desert`           | classic scheme "Desert"                     |
-| `eggplant`         | classic scheme "Eggplant"                   |
-| `lilac`            | classic scheme "Lilac"                      |
-| `maple`            | classic scheme "Maple"                      |
-| `marine`           | classic scheme "Marine"                     |
-| `plum`             | classic scheme "Plum"                       |
-| `pumpkin`          | classic scheme "Pumpkin"                    |
-| `rainy-day`        | classic scheme "Rainy Day"                  |
-| `red-white-blue`   | classic scheme "Red White Blue"             |
-| `rose`             | classic scheme "Rose"                       |
-| `slate`            | classic scheme "Slate"                      |
-| `spruce`           | classic scheme "Spruce"                     |
-| `storm`            | classic scheme "Storm"                      |
-| `teal`             | classic scheme "Teal"                       |
-| `wheat`            | classic scheme "Wheat"                      |
+| Preset                  | Windows scheme                                  |
+| ----------------------- | ----------------------------------------------- |
+| `windows-classic`       | the gray scheme of Windows 95 and 98            |
+| `windows-standard`      | the scheme of Windows 2000 and XP               |
+| `dark`                  | "Dusk Red", the dark scheme of this theme       |
+| `teal`                  | light and dark, "dark" with a teal tint         |
+| `midnight-professional` | "Midnight Professional", light and dark         |
+| `nt-graphite`           | "NT Graphite", light and dark                   |
+| `black-mesa`            | "Black Mesa", light and dark                    |
+| `eggplant`              | "Eggplant", light and dark                      |
+| `industrial-amber`      | "Industrial Amber", light and dark              |
+| `<name>-dark`           | the dark scheme of one of the six schemes above |
+| `luna`                  | Luna, the blue scheme of Windows XP             |
+| `luna-silver`           | Luna (Silver)                                   |
+| `luna-olive`            | Luna (Olive Green)                              |
+| `brick`                 | classic scheme "Brick"                          |
+| `desert`                | classic scheme "Desert"                         |
+| `lilac`                 | classic scheme "Lilac"                          |
+| `maple`                 | classic scheme "Maple"                          |
+| `marine`                | classic scheme "Marine"                         |
+| `plum`                  | classic scheme "Plum"                           |
+| `pumpkin`               | classic scheme "Pumpkin"                        |
+| `rainy-day`             | classic scheme "Rainy Day"                      |
+| `red-white-blue`        | classic scheme "Red White Blue"                 |
+| `rose`                  | classic scheme "Rose"                           |
+| `slate`                 | classic scheme "Slate"                          |
+| `spruce`                | classic scheme "Spruce"                         |
+| `storm`                 | classic scheme "Storm"                          |
+| `wheat`                 | classic scheme "Wheat"                          |
 
 The name of the theme below `share/themes` is `win-classic-<preset>`, with
 `win-classic-98` for `windows-classic` and `win-classic-standard` for
-`windows-standard`. `nix build .#default` builds a theme with three schemes:
-refer to [The three schemes](#the-three-schemes).
+`windows-standard`. The package of a preset with a `-dark` preset holds the
+two schemes, `win-classic-<preset>-light` and `win-classic-<preset>-dark`, and
+`win-classic-<preset>` with both. `nix build .#default` builds a theme with
+three schemes: refer to [The three schemes](#the-three-schemes).
 
 ## Colors
 

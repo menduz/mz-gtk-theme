@@ -30,9 +30,9 @@
 # Windows has more colors than the theme. The theme uses one color for the
 # window frame and for the dark edge of a widget, so `border` takes
 # ControlDarkDark. The theme has no second color for the inactive title bar, so
-# GradientInactiveCaption is not in use. A preset does not give `tooltipbg` or
-# `tooltipfg`, so every scheme keeps the same warm tool tip. Give these two
-# colors in `colors` to use Info and InfoText.
+# GradientInactiveCaption is not in use. The Windows presets do not give
+# `tooltipbg` or `tooltipfg`, so these schemes keep the same warm tool tip. Give
+# these two colors in `colors` to use Info and InfoText.
 #
 # A preset gives `highlight`, `shadow` and `disabledfg`, because Windows gives
 # these three colors. The build then does not calculate them from `bgcolor`.
@@ -100,19 +100,43 @@
     desktop = "#29272b";
   };
 
-  # The dark scheme for "teal": the colors of "dark" with 20 more chroma
-  # (LCh), so its grays become teal. Pure grays (the text, the border) do
-  # not change. The 3D edges and the disabled text have the same change, so
-  # the build does not calculate them from bgcolor. The desktop of "dark"
-  # has a violet tint, thus it becomes violet.
+  # The scheme of the sandbox "code": "teal-dark" is "dark" with 20 more
+  # chroma (LCh), so its grays become teal. Pure grays (the text, the border)
+  # do not change. The 3D edges and the disabled text have the same change,
+  # so the build does not calculate them from bgcolor. The desktop of "dark"
+  # has a violet tint, thus it becomes violet. White text on its selection
+  # has a contrast of 4.12, below the 4.5 of dev/contrast.py, and the scheme
+  # keeps that color. The title bar has the gradient of Windows XP "Teal".
+  #
+  # "teal" is the light scheme for it: the hues of the dark scheme with
+  # the lightness of a light scheme (LCh). The controls are at L 82, the
+  # window at L 97, the inactive title bar at L 55 and the border at L 27.
+  # The desktop and the title bar do not change. The selection has the teal
+  # of the dark scheme, darker until white text has a contrast of 4.5.
+  teal = {
+    bgcolor = "#b5d1d4";
+    fgcolor = "#000000";
+    border = "#1f4649";
+    selectedbg = "#008489";
+    selectedtext = "#ffffff";
+    activetitle = "#008080";
+    activetitle1 = "#00ccd8";
+    activetitletext = "#ffffff";
+    inactivetitle = "#638a8f";
+    inactivetitletext = "#ffffff";
+    basecolor = "#f2f7fe";
+    basefg = "#000000";
+    buttonscolor = "#000000";
+    desktop = "#331c54";
+  };
   teal-dark = {
     bgcolor = "#003c41";
     fgcolor = "#dddddd";
     border = "#060606";
     selectedbg = "#008b90";
     selectedtext = "#ffffff";
-    activetitle = "#008b90";
-    activetitle1 = "#008b90";
+    activetitle = "#008080";
+    activetitle1 = "#00ccd8";
     activetitletext = "#ffffff";
     inactivetitle = "#005155";
     inactivetitletext = "#8d8d8d";
@@ -123,6 +147,210 @@
     highlight = "#00666a";
     shadow = "#002c32";
     disabledfg = "#01979a";
+  };
+
+  # Five schemes with a light and a dark version: <name> is the light scheme
+  # and <name>-dark is the dark scheme. The flake builds the package <name>
+  # with the two schemes in one theme. The title bar has the same colors in
+  # the two versions. These schemes give the tool tip colors: Info and
+  # InfoText of Windows in the light version, and the warm tool tip of
+  # "dark" in the dark version. The build calculates the 3D edges and the
+  # disabled text from bgcolor. The border of a light version is half of the
+  # color of its inactive title bar. With the inactive title bar color, the
+  # border and the calculated shadow had almost the same color, and a button
+  # had no dark outer edge.
+
+  # "Midnight Professional", the light version.
+  midnight-professional = {
+    bgcolor = "#d0d6de";
+    fgcolor = "#172536";
+    border = "#444b53";
+    selectedbg = "#b7cbe4";
+    selectedtext = "#172536";
+    activetitle = "#102858";
+    activetitle1 = "#426c9b";
+    activetitletext = "#ffffff";
+    inactivetitle = "#8996a6";
+    inactivetitletext = "#ffffff";
+    basecolor = "#f0f3f7";
+    basefg = "#172536";
+    tooltipbg = "#ffffe1";
+    tooltipfg = "#000000";
+    buttonscolor = "#172536";
+    desktop = "#6683a2";
+  };
+  # "Midnight Professional", the dark version.
+  midnight-professional-dark = {
+    bgcolor = "#41464e";
+    fgcolor = "#e2e5ea";
+    border = "#171b20";
+    selectedbg = "#355987";
+    selectedtext = "#e2e5ea";
+    activetitle = "#102858";
+    activetitle1 = "#426c9b";
+    activetitletext = "#ffffff";
+    inactivetitle = "#171b20";
+    inactivetitletext = "#b0b0b0";
+    basecolor = "#242830";
+    basefg = "#e2e5ea";
+    tooltipbg = "#ffe0a8";
+    tooltipfg = "#000000";
+    buttonscolor = "#e2e5ea";
+    desktop = "#182432";
+  };
+  # "NT Graphite", the light version.
+  nt-graphite = {
+    bgcolor = "#c8c8c8";
+    fgcolor = "#202020";
+    border = "#404040";
+    selectedbg = "#b0b0b0";
+    selectedtext = "#202020";
+    activetitle = "#333333";
+    activetitle1 = "#646464";
+    activetitletext = "#ffffff";
+    inactivetitle = "#808080";
+    inactivetitletext = "#ffffff";
+    basecolor = "#f2f2f2";
+    basefg = "#202020";
+    tooltipbg = "#ffffe1";
+    tooltipfg = "#000000";
+    buttonscolor = "#202020";
+    desktop = "#808080";
+  };
+  # "NT Graphite", the dark version.
+  nt-graphite-dark = {
+    bgcolor = "#414141";
+    fgcolor = "#dddddd";
+    border = "#171717";
+    selectedbg = "#555555";
+    selectedtext = "#dddddd";
+    activetitle = "#333333";
+    activetitle1 = "#646464";
+    activetitletext = "#ffffff";
+    inactivetitle = "#171717";
+    inactivetitletext = "#b0b0b0";
+    basecolor = "#262626";
+    basefg = "#dddddd";
+    tooltipbg = "#ffe0a8";
+    tooltipfg = "#000000";
+    buttonscolor = "#dddddd";
+    desktop = "#171717";
+  };
+  # "Black Mesa", the light version.
+  black-mesa = {
+    bgcolor = "#d0d2bf";
+    fgcolor = "#303523";
+    border = "#4a4c40";
+    selectedbg = "#c5cca5";
+    selectedtext = "#303523";
+    activetitle = "#444b29";
+    activetitle1 = "#737c46";
+    activetitletext = "#ffffff";
+    inactivetitle = "#949981";
+    inactivetitletext = "#ffffff";
+    basecolor = "#f0f1e6";
+    basefg = "#303523";
+    tooltipbg = "#ffffe1";
+    tooltipfg = "#000000";
+    buttonscolor = "#303523";
+    desktop = "#808767";
+  };
+  # "Black Mesa", the dark version.
+  black-mesa-dark = {
+    bgcolor = "#424538";
+    fgcolor = "#dcdec8";
+    border = "#1b1d16";
+    # Darker than the olive of the design, #626b3d: the selected text then
+    # has a contrast of 4.5.
+    selectedbg = "#5b6437";
+    selectedtext = "#dcdec8";
+    activetitle = "#444b29";
+    activetitle1 = "#737c46";
+    activetitletext = "#ffffff";
+    inactivetitle = "#1b1d16";
+    inactivetitletext = "#b0b0b0";
+    basecolor = "#292c23";
+    basefg = "#dcdec8";
+    tooltipbg = "#ffe0a8";
+    tooltipfg = "#000000";
+    buttonscolor = "#dcdec8";
+    desktop = "#24251d";
+  };
+  # "Eggplant", the light version.
+  eggplant = {
+    bgcolor = "#d9d0e0";
+    fgcolor = "#36263e";
+    border = "#514a58";
+    selectedbg = "#d1bbdf";
+    selectedtext = "#36263e";
+    activetitle = "#432957";
+    activetitle1 = "#80638e";
+    activetitletext = "#ffffff";
+    inactivetitle = "#a395b0";
+    inactivetitletext = "#ffffff";
+    basecolor = "#f5eff8";
+    basefg = "#36263e";
+    tooltipbg = "#ffffe1";
+    tooltipfg = "#000000";
+    buttonscolor = "#36263e";
+    desktop = "#8b789e";
+  };
+  # "Eggplant", the dark version.
+  eggplant-dark = {
+    bgcolor = "#483f50";
+    fgcolor = "#e4dbeb";
+    border = "#1e1825";
+    selectedbg = "#634a76";
+    selectedtext = "#e4dbeb";
+    activetitle = "#432957";
+    activetitle1 = "#80638e";
+    activetitletext = "#ffffff";
+    inactivetitle = "#1e1825";
+    inactivetitletext = "#b0b0b0";
+    basecolor = "#2c2633";
+    basefg = "#e4dbeb";
+    tooltipbg = "#ffe0a8";
+    tooltipfg = "#000000";
+    buttonscolor = "#e4dbeb";
+    desktop = "#211b2b";
+  };
+  # "Industrial Amber", the light version.
+  industrial-amber = {
+    bgcolor = "#ddd2be";
+    fgcolor = "#392d1d";
+    border = "#544d41";
+    selectedbg = "#dfc498";
+    selectedtext = "#392d1d";
+    activetitle = "#62431e";
+    activetitle1 = "#a2773c";
+    activetitletext = "#ffffff";
+    inactivetitle = "#a99a82";
+    inactivetitletext = "#ffffff";
+    basecolor = "#f6f0e5";
+    basefg = "#392d1d";
+    tooltipbg = "#ffffe1";
+    tooltipfg = "#000000";
+    buttonscolor = "#392d1d";
+    desktop = "#a48b65";
+  };
+  # "Industrial Amber", the dark version.
+  industrial-amber-dark = {
+    bgcolor = "#49443c";
+    fgcolor = "#e7dbc9";
+    border = "#1b1814";
+    selectedbg = "#76582f";
+    selectedtext = "#e7dbc9";
+    activetitle = "#62431e";
+    activetitle1 = "#a2773c";
+    activetitletext = "#ffffff";
+    inactivetitle = "#1b1814";
+    inactivetitletext = "#b0b0b0";
+    basecolor = "#2c2924";
+    basefg = "#e7dbc9";
+    tooltipbg = "#ffe0a8";
+    tooltipfg = "#000000";
+    buttonscolor = "#e7dbc9";
+    desktop = "#211e19";
   };
 
   # The other classic schemes of Windows XP, in alphabetical order.
@@ -165,26 +393,6 @@
     highlight = "#eae6dd";
     shadow = "#a28d68";
     disabledfg = "#a28d68";
-  };
-  # Windows XP "Eggplant".
-  eggplant = {
-    bgcolor = "#90b0a8";
-    fgcolor = "#000000";
-    border = "#000000";
-    selectedbg = "#588078";
-    selectedtext = "#ffffff";
-    activetitle = "#588078";
-    activetitle1 = "#834b83";
-    activetitletext = "#ffffff";
-    inactivetitle = "#90b0a8";
-    inactivetitletext = "#588078";
-    basecolor = "#ffffff";
-    basefg = "#000000";
-    buttonscolor = "#000000";
-    desktop = "#400040";
-    highlight = "#c8d8d8";
-    shadow = "#588078";
-    disabledfg = "#588078";
   };
   # Windows XP "Lilac".
   lilac = {
@@ -402,26 +610,6 @@
     basefg = "#000000";
     buttonscolor = "#000000";
     desktop = "#000000";
-    highlight = "#ffffff";
-    shadow = "#808080";
-    disabledfg = "#808080";
-  };
-  # Windows XP "Teal".
-  teal = {
-    bgcolor = "#c0c0c0";
-    fgcolor = "#000000";
-    border = "#000000";
-    selectedbg = "#008080";
-    selectedtext = "#ffffff";
-    activetitle = "#008080";
-    activetitle1 = "#00ccd8";
-    activetitletext = "#ffffff";
-    inactivetitle = "#808080";
-    inactivetitletext = "#fffbf0";
-    basecolor = "#ffffff";
-    basefg = "#000000";
-    buttonscolor = "#000000";
-    desktop = "#004040";
     highlight = "#ffffff";
     shadow = "#808080";
     disabledfg = "#808080";

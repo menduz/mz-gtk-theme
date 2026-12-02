@@ -188,7 +188,10 @@ AGENTS.md asks for. `demos` in `dev/screenshot.sh` holds the names of the demos.
   resize, and the script removes it.
 
 To add a scheme to `screenshots/`, add its preset to `shown` in `flake.nix`.
-Then run `update-screenshots`.
+Then run `update-screenshots`. Each preset that has a `-dark` preset gets one
+screenshot of each of its two schemes, the desktop with the inactive window:
+`win-classic-<preset>-light.png` and `win-classic-<preset>-dark.png`. The
+screenshots of the widgets show only the schemes of `shown`.
 
 For each scheme, two screenshots show `gtk3-widget-factory` and
 `gtk4-widget-factory`. GTK4 reads the style sheet from
