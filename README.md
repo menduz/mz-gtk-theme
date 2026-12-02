@@ -11,8 +11,6 @@ A Windows 9x theme for GTK2, GTK3, GTK4, Xfwm4, KWin and Plasma. It is a Nix bui
 
 ![](screenshots/win-classic-standard.png)
 
-![The windows of the windows-standard scheme on a Plasma desktop](screenshots/win-classic-standard-plasma.png)
-
 ![The GTK3 widgets of the windows-standard scheme](screenshots/win-classic-standard-widgets.png)
 
 ![The GTK4 widgets of the windows-standard scheme](screenshots/win-classic-standard-widgets-gtk4.png)
@@ -24,8 +22,6 @@ A Windows 9x theme for GTK2, GTK3, GTK4, Xfwm4, KWin and Plasma. It is a Nix bui
 ### `dark`
 
 ![](screenshots/win-classic-dark.png)
-
-![The windows of the dark scheme on a Plasma desktop](screenshots/win-classic-dark-plasma.png)
 
 ![The GTK3 widgets of the dark scheme](screenshots/win-classic-dark-widgets.png)
 

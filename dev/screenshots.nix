@@ -1,8 +1,10 @@
 # The screenshots of the theme.
 #
 # `themes` is a set of built themes. The name of an attribute is the name of
-# the theme, the one below `share/themes`. The build takes screenshots of each
-# theme on an X server that holds only Xfwm4 and one application.
+# the theme, the one below `share/themes`. The build takes the screenshots of
+# all the themes on one X server that holds only Xfwm4 and one application at a
+# time. `desktopThemes` is a set of the same kind: each of these themes gets
+# only the screenshot of the desktop, `<name>.png`.
 #
 # The result is a directory of PNG files. `update-screenshots` copies them to
 # `screenshots/` in the working tree, and it also updates the icon sheets of
@@ -34,11 +36,9 @@
   librsvg,
   liberation_ttf,
   opensnitch-ui,
-  buildEnv,
-  kdePackages,
-  libfaketime,
   update-icon-sheets,
   themes,
+  desktopThemes ? { },
 
   # The scheme of the screenshots of the demos. AGENTS.md asks for this one.
   demoTheme ? "win-classic-standard",
@@ -138,49 +138,6 @@ let
     </fontconfig>
   '';
 
-  # KWin and the Plasma shell for the Plasma screenshot. NixOS gives these
-  # packages to a Plasma session in its profile, and plasmashell finds its QML
-  # modules and its plugins there. This environment is that profile.
-  plasma = buildEnv {
-    name = "win-classic-plasma";
-    paths = with kdePackages; [
-      kwin-x11
-      plasma-workspace
-      plasma-desktop
-      plasma-integration
-      breeze
-      breeze-icons
-      libplasma
-      plasma5support
-      plasma-activities
-      kactivitymanagerd
-      kded
-      kirigami
-      kirigami-addons
-      qqc2-desktop-style
-      frameworkintegration
-      kservice
-      kio
-      kcmutils
-      ksvg
-      kitemmodels
-      kdeclarative
-      kquickcharts
-      libksysguard
-      qtdeclarative
-      qtsvg
-      qt5compat
-    ];
-    pathsToLink = [
-      "/bin"
-      "/share"
-      "/lib"
-      # The menu file of the application launcher.
-      "/etc/xdg/menus"
-    ];
-    ignoreCollisions = true;
-  };
-
   # The X server, the window manager and the applications, with an environment
   # that holds no setting of the user.
   screenshot = writeShellApplication {
@@ -229,18 +186,20 @@ let
       # this variable, and the wrapper keeps the value.
       export QT_PLUGIN_PATH=${qt6Packages.qt6gtk2}/lib/qt-6/plugins
       export GTK_FACTORY_PULSE_BLOCKER=${disableProgressPulse}/lib/disable-progress-pulse.so
-      export PLASMA_ENV=${plasma}
-      # The clock of the Plasma panel shows this time on each build.
-      export FAKETIME_LIB=${libfaketime}/lib/libfaketime.so.1
       exec bash ${./screenshot.sh} "$@"
     '';
   };
 
-  shots = lib.mapAttrsToList (
-    name: theme:
-    ''win-classic-screenshot ${theme}/share/themes/${name} ${name} "$out"''
-    + lib.optionalString (name == demoTheme) " \"$out/demos\""
-  ) themes;
+  dirsOf = lib.mapAttrsToList (name: theme: "${theme}/share/themes/${name}");
+  themeDirs =
+    dirsOf themes
+    ++ lib.optionals (desktopThemes != { }) ([ "--desktop-only" ] ++ dirsOf desktopThemes);
+
+  demoArgs = lib.optionals (themes ? ${demoTheme}) [
+    "--demos"
+    demoTheme
+    "${placeholder "out"}/demos"
+  ];
 in
 {
   inherit showcase screenshot;
@@ -252,8 +211,8 @@ in
         meta.description = "Screenshots of win-classic-theme";
       }
       ''
-        mkdir -p "$out"
-        ${lib.concatStringsSep "\n" shots}
+        win-classic-screenshot ${lib.escapeShellArgs demoArgs} "$out" \
+          ${lib.escapeShellArgs themeDirs}
       '';
 
   # `update-screenshots` in the development shell. It builds the screenshots

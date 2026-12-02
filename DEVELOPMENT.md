@@ -153,12 +153,17 @@ blurry and the text of a GTK window is sharp.
 
 ## How the build makes the screenshots
 
-`dev/screenshot.sh` starts an X server with Xvfb, an Xfwm4 with the theme, and
-one application. It then takes the screenshot with ImageMagick. It uses a home
-directory that holds nothing but the theme. Thus the settings of the user do
-not come into the screenshot. `dev/screenshots.nix` gives the script its
-programs, its fonts and its D-Bus session. It runs the script one time for each
-scheme in the sandbox.
+`dev/screenshot.sh` starts one X server with Xvfb and one D-Bus session for
+all the schemes. For each scheme it writes the settings files of GTK2, GTK3
+and GTK4, starts Xfwm4 with the theme, and starts each application with
+`GTK_THEME`. Xfwm4 starts again for each scheme, because it reads the icon
+theme of the window icons only when it starts. An application reads the
+theme when it starts, and it stops after its screenshot, thus one application
+is on the screen at a time. ImageMagick takes the screenshot. The script uses
+a home directory that holds nothing but the themes. Thus the settings of the
+user do not come into the screenshot. `dev/screenshots.nix` gives the script
+its programs and its fonts, and runs it one time in the sandbox for all the
+schemes. A theme after `--desktop-only` gets only the desktop screenshot.
 
 The application in the first screenshot is `dev/showcase.c`. It is a GTK3
 window with one widget of each kind. It opens the first menu. It then writes
@@ -168,24 +173,6 @@ above the list on the left. Thus it hides no important widget.
 ![The showcase window with the windows-standard scheme](screenshots/win-classic-standard.png)
 
 ![The showcase window with the dark scheme](screenshots/win-classic-dark.png)
-
-`<name>-plasma.png` holds the same windows on a Plasma desktop. The script
-starts KWin for X11 and `plasmashell` in place of Xfwm4. KWin draws the title
-bars with the Aurorae decoration of the theme, and `plasmashell` draws the
-panel with the Plasma style of the theme. The script sets the fonts and the
-icon theme of the other screenshots in `kdeglobals`. The panel at the bottom
-holds the application launcher, the task manager and the clock. A look and feel
-package that the script writes gives that layout and the color of the desktop.
-The launcher is the Application Menu, which opens its categories in submenus
-as Windows does. The script writes a desktop entry for each program of the
-screenshots, opens the menu and then the first category. `launcher_x`,
-`launcher_y`, `category_x` and `category_y` in `dev/screenshot.sh` give the
-places of the clicks. The showcase opens no menu of its own in this screenshot.
-libfaketime stops the clock at one time, thus each build gives the same pixels.
-Plasma starts services on the session bus, so this screenshot has a bus of its
-own. `plasma` in `dev/screenshots.nix` holds the packages of Plasma.
-
-![The showcase window on a Plasma desktop](screenshots/win-classic-standard-plasma.png)
 
 `demos/` holds the windows of two demos of each toolkit, from `gtk3-demo` and
 `gtk4-demo`. The script takes them with the `windows-standard` scheme, which
