@@ -35,6 +35,27 @@
         "dark"
       ];
 
+      # The schemes of Windows 95, 98 and 2000. screenshots/win-classic.png
+      # shows the desktop of each one.
+      classic = [
+        "windows-classic"
+        "windows-standard"
+        "brick"
+        "desert"
+        "lilac"
+        "maple"
+        "marine"
+        "plum"
+        "pumpkin"
+        "rainy-day"
+        "red-white-blue"
+        "rose"
+        "slate"
+        "spruce"
+        "storm"
+        "wheat"
+      ];
+
       # The presets with a light and a dark scheme. The screenshots show the
       # desktop with the two schemes of each one.
       pairs = lib.filter (preset: presets ? "${preset}-dark") (lib.attrNames presets);
@@ -111,6 +132,11 @@
                 ]
               ) pairs
             );
+            sheets.win-classic = map (preset: {
+              label = preset;
+              name = themeName preset;
+              package = themes.${preset};
+            }) classic;
             update-icon-sheets = icons.update;
           };
         in

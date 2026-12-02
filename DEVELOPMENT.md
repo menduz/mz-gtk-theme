@@ -193,6 +193,11 @@ screenshot of each of its two schemes, the desktop with the inactive window:
 `win-classic-<preset>-light.png` and `win-classic-<preset>-dark.png`. The
 screenshots of the widgets show only the schemes of `shown`.
 
+`screenshots/win-classic.png` shows the desktop of each scheme of Windows 95,
+98 and 2000 in one picture, with the name of the preset below it. `classic` in
+`flake.nix` gives these presets, and `sheets` in `dev/screenshots.nix` makes
+the picture.
+
 For each scheme, two screenshots show `gtk3-widget-factory` and
 `gtk4-widget-factory`. GTK4 reads the style sheet from
 `gtk-4.0/gtk.css` in the configuration directory, and the script writes that

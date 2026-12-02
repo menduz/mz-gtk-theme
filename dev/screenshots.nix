@@ -6,6 +6,11 @@
 # time. `desktopThemes` is a set of the same kind: each of these themes gets
 # only the screenshot of the desktop, `<name>.png`.
 #
+# `sheets` gives pictures that hold the desktop of many themes: each name is
+# the name of a picture, `<name>.png`, and each value is a list of
+# `{ label, name, package }`, a theme and the text below it. The desktops of a
+# sheet do not go in the result alone.
+#
 # The result is a directory of PNG files. `update-screenshots` copies them to
 # `screenshots/` in the working tree, and it also updates the icon sheets of
 # `icon-sheets.nix`.
@@ -39,6 +44,7 @@
   update-icon-sheets,
   themes,
   desktopThemes ? { },
+  sheets ? { },
 
   # The scheme of the screenshots of the demos. AGENTS.md asks for this one.
   demoTheme ? "win-classic-standard",
@@ -194,6 +200,22 @@ let
   themeDirs =
     dirsOf themes
     ++ lib.optionals (desktopThemes != { }) ([ "--desktop-only" ] ++ dirsOf desktopThemes);
+  # The desktops of one sheet, in a directory of their own, then the sheet
+  # with four desktops on each row.
+  sheetCommands = lib.mapAttrsToList (sheet: entries: ''
+    dir=$TMPDIR/sheet-${sheet}
+    win-classic-screenshot "$dir" --desktop-only \
+      ${lib.escapeShellArgs (map (e: "${e.package}/share/themes/${e.name}") entries)}
+    magick montage -font ${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf \
+      -pointsize 22 -background '#808080' -tile 4x -geometry +6+6 \
+      ${
+        lib.concatMapStringsSep " " (
+          e: "-label ${lib.escapeShellArg e.label} \"$dir\"/${lib.escapeShellArg "${e.name}.png"}"
+        ) entries
+      } \
+      "$out/${sheet}.png"
+    magick mogrify -depth 8 -alpha off -strip -define png:exclude-chunks=date "$out/${sheet}.png"
+  '') sheets;
 
   demoArgs = lib.optionals (themes ? ${demoTheme}) [
     "--demos"
@@ -207,12 +229,16 @@ in
   screenshots =
     runCommand "win-classic-screenshots"
       {
-        nativeBuildInputs = [ screenshot ];
+        nativeBuildInputs = [
+          screenshot
+          imagemagick
+        ];
         meta.description = "Screenshots of win-classic-theme";
       }
       ''
         win-classic-screenshot ${lib.escapeShellArgs demoArgs} "$out" \
           ${lib.escapeShellArgs themeDirs}
+        ${lib.concatStringsSep "\n" sheetCommands}
       '';
 
   # `update-screenshots` in the development shell. It builds the screenshots
