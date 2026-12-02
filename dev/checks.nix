@@ -1,11 +1,14 @@
 # The checks of `nix flake check`.
 #
 # The build of the theme looks for a lost image and for a token. This file
-# adds two more: the parser of GTK reads the style sheets of a built theme,
-# and prettier reads the shape of the style sheets of the source.
+# adds three more: the parser of GTK reads the style sheets of a built theme,
+# prettier reads the shape of the style sheets of the source, and
+# dev/contrast.py reads the contrast of the colors of each preset.
 {
   runCommand,
   runCommandCC,
+  writeText,
+  python3,
   pkg-config,
   gtk3,
   gtk4,
@@ -14,6 +17,8 @@
   themeName,
   # A theme of theme.nix: the schemes in one GTK4 style sheet.
   combined,
+  # The colors of each preset, with the colors that the build calculates.
+  presetColors,
 }:
 let
   checker =
@@ -67,6 +72,13 @@ in
         ${gtk4Checker}/bin/check-css --ignore-unknown-property "$dir/gtk-4.0/gtk.css"
         touch "$out"
       '';
+
+  # The text of each preset is legible, and its 3D edges go from light to
+  # dark. dev/contrast.py gives the limits.
+  contrast = runCommand "win-classic-check-contrast" { nativeBuildInputs = [ python3 ]; } ''
+    python3 -I ${./contrast.py} ${writeText "win-classic-colors.json" (builtins.toJSON presetColors)}
+    touch "$out"
+  '';
 
   # `nix fmt` gives each style sheet the shape that prettier makes.
   css-fmt = runCommand "win-classic-check-css-fmt" { nativeBuildInputs = [ prettier ]; } ''

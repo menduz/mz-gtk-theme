@@ -159,6 +159,15 @@
             theme = self.packages.${pkgs.system}.windows-standard;
             themeName = themeName "windows-standard";
             combined = self.packages.${pkgs.system}.win-classic-theme;
+            # The build is not necessary: the colors are an attribute of the
+            # derivation.
+            presetColors = lib.mapAttrs (
+              preset: colors:
+              ((winLibFor pkgs).mkScheme {
+                inherit colors;
+                name = themeName preset;
+              }).colors
+            ) presets;
           }
         )
       );
