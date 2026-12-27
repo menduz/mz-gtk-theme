@@ -1,4 +1,4 @@
-# The system part of win-classic-theme. It builds the schemes, puts them in
+# The system part of mz-gtk-theme. It builds the schemes, puts them in
 # the system profile and writes the settings that GTK reads before a user logs
 # in. The user part is in home-manager-module.nix.
 {
@@ -7,7 +7,7 @@
   ...
 }:
 let
-  cfg = config.programs.win-classic-theme;
+  cfg = config.programs.mz-gtk-theme;
 
   # GTK writes a boolean as 1 or 0 in this file.
   toValue = value: if lib.isBool value then (if value then "1" else "0") else toString value;
@@ -31,7 +31,7 @@ in
 {
   imports = [ ./options.nix ];
 
-  options.programs.win-classic-theme = {
+  options.programs.mz-gtk-theme = {
     installPackages = lib.mkOption {
       type = lib.types.bool;
       default = true;
@@ -68,7 +68,7 @@ in
     # with the same font. The configuration puts the font in `fonts.packages`
     # and the family in that list.
     warnings = lib.optional (config.fonts.fontconfig.defaultFonts.sansSerif == [ ]) ''
-      programs.win-classic-theme draws its interface with the family of
+      programs.mz-gtk-theme draws its interface with the family of
       fonts.fontconfig.defaultFonts.sansSerif, and that list is empty. The
       theme writes "sans-serif" in the GTK settings, and fontconfig then
       selects the font. Windows 9x draws with MS Sans Serif; the flake gives

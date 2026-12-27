@@ -4,42 +4,73 @@ button {
   padding: 4px 6px 4px 6px;
   border-radius: 0px;
   color: @button_fg_color;
-  border-top: 1px solid @light_shadow;
-  border-left: 1px solid @light_shadow;
-  border-right: 1px solid @borders;
-  border-bottom: 1px solid @borders;
-  border-radius: 0px;
-  background-color: @button_bg_color;
+  border: 1px solid @button_border_color;
+  background-color: @button_bottom_color;
+  background-image: linear-gradient(
+    to bottom,
+    @button_top_color,
+    @button_bottom_color
+  );
   box-shadow:
-    inset -1px 0 @dark_shadow,
-    inset 0 -1px @dark_shadow;
-  outline-offset: -4px;
+    inset 1px 1px @light_shadow,
+    inset -1px -1px @button_bevel_color;
+  outline-style: solid;
+  outline-color: @focus_color;
+  outline-offset: -1px;
 }
 
-button:active {
-  color: @theme_fg_color;
-  box-shadow: 1px 1px @dark_shadow inset;
-  border-color: @borders;
-  background-color: @button_bg_color;
+button:hover {
+  background-color: @button_hover_bottom_color;
+  background-image: linear-gradient(
+    to bottom,
+    @button_hover_top_color,
+    @button_hover_bottom_color
+  );
 }
 
+button:active,
 button:checked {
   color: @theme_fg_color;
-  box-shadow: 1px 1px @dark_shadow inset;
-  border-color: @borders;
-  background-color: @button_bg_color;
+  border-color: @button_border_color;
+  background-color: @button_pressed_bottom_color;
+  background-image: linear-gradient(
+    to bottom,
+    @button_pressed_top_color,
+    @button_pressed_bottom_color
+  );
+  box-shadow:
+    inset 1px 1px @button_pressed_shadow_color,
+    inset -1px -1px @button_pressed_light_color;
 }
 
 button:checked:disabled {
   color: @disabled_fg_color;
-  text-shadow: 1px 1px @light_shadow;
-  border-color: @borders;
-  background-color: @button_bg_color;
+  text-shadow: none;
+  border-color: @button_disabled_border_color;
 }
 
 button:disabled {
-  text-shadow: 1px 1px @light_shadow;
+  text-shadow: none;
   color: @disabled_fg_color;
+  border-color: @button_disabled_border_color;
+}
+
+/* The default button sits in a sunken groove of 3px. */
+button.default {
+  margin: 3px;
+  box-shadow:
+    0 0 0 3px @light_shadow,
+    -1px -1px 0 2px @default_ring_shadow_color,
+    0 0 0 2px @default_ring_color,
+    inset 1px 1px @light_shadow,
+    inset -1px -1px @button_bevel_color;
+}
+
+/* These buttons keep the classic look, which has no gradient. */
+button.flat,
+notebook tab button,
+.floating-bar button {
+  background-image: none;
 }
 
 /* General flat buttons */
@@ -93,20 +124,41 @@ button.flat:disabled {
 
 /* Combobox button */
 
-/* The arrow node draws the drop down button, see gtk-arrows.css. */
-
-combobox button,
-combobox button:checked,
-combobox button:active,
-combobox button:disabled {
-  margin: 2px;
-  /* The text keeps the distance from the frame that the button image gave. */
-  padding: 0px 0px 0px 2px;
-  border: none;
-  box-shadow: none;
+combobox button.combo {
+  margin: 0;
+  padding: 1px 2px 1px 5px;
+  border: 1px solid @field_border_color;
+  background-color: @field_bottom_color;
+  background-image: linear-gradient(
+    to bottom,
+    @field_top_color,
+    @field_bottom_color
+  );
+  box-shadow:
+    inset 1px 1px @light_shadow,
+    inset -1px -1px @field_bevel_color;
   outline-color: transparent;
-  outline-offset: -1px;
-  background-color: transparent;
+}
+
+combobox button.combo:active,
+combobox button.combo:checked {
+  background-color: @button_pressed_bottom_color;
+  background-image: linear-gradient(
+    to bottom,
+    @button_pressed_top_color,
+    @button_pressed_bottom_color
+  );
+  box-shadow:
+    inset 1px 1px @button_pressed_shadow_color,
+    inset -1px -1px @button_pressed_light_color;
+}
+
+combobox button.combo:disabled {
+  border-color: @button_disabled_border_color;
+}
+
+combobox entry + button.combo {
+  padding: 1px 2px;
 }
 
 /* Circular buttons */
@@ -222,39 +274,56 @@ notebook tab:checked button:backdrop {
 
 /* Tree view headers */
 
-treeview header button {
-  border-width: 0 1px 1px 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
 treeview header button,
-treeview header button:active,
-treeview header button:focus,
-treeview header button:active:focus {
-  box-shadow: none;
-  background-image: none;
-  background-color: @button_bg_color;
-}
-
 treeview header button:hover,
-treeview header button:active:hover,
-treeview header button:hover:focus,
-treeview header button:active:hover:focus {
-  box-shadow: none;
-  color: @theme_fg_color;
-  background-color: @button_bg_color;
+treeview header button:focus,
+treeview header button:disabled,
+treeview header button:backdrop,
+columnview header button,
+columnview header button:hover,
+columnview header button:focus,
+columnview header button:disabled,
+columnview header button:backdrop {
+  min-height: 0;
+  padding: 2px 6px;
+  border-style: solid;
+  border-width: 0 0 1px 0;
+  border-color: @heading_rule_color;
+  border-radius: 0;
+  border-image: none;
+  background-color: @heading_bottom_color;
+  background-image:
+    linear-gradient(@heading_divider_color, @heading_divider_color),
+    linear-gradient(to bottom, @heading_top_color, @heading_bottom_color);
+  background-size:
+    1px calc(100% - 4px),
+    auto;
+  background-position:
+    right center,
+    left top;
+  background-repeat: no-repeat;
+  box-shadow: inset 1px 0 @light_shadow;
+  color: @fg_color;
+  font-weight: normal;
+  outline-offset: -2px;
 }
 
-treeview header:last-child button {
-  padding: 4px;
-  margin-top: -1px;
-  border-right: 1px solid @borders;
-  border-bottom: 1px solid @borders;
-  border-top: 1px solid @borders;
-  box-shadow:
-    1px 1px @light_shadow inset,
-    -1px -1px @dark_shadow inset;
+treeview header button:active,
+treeview header button:active:hover,
+treeview header button:checked,
+columnview header button:active,
+columnview header button:active:hover,
+columnview header button:checked {
+  background-image: linear-gradient(
+    @heading_divider_color,
+    @heading_divider_color
+  );
+  background-color: @heading_pressed_color;
+}
+
+treeview header button:disabled,
+columnview header button:disabled {
+  color: @disabled_fg_color;
 }
 
 /* Sidebar button */
@@ -273,16 +342,19 @@ spinbutton {
   /* The entry inside holds the padding, thus the spin button has the height
      of an entry. */
   padding: 0;
-  border-color: @borders;
-  border: 1px solid @dark_shadow;
-  border-bottom: 1px solid @light_shadow;
-  border-right: 1px solid @light_shadow;
+  border: 1px solid;
+  border-color: @well_outer_color @well_outer_far_color @well_outer_far_color
+    @well_outer_color;
   border-radius: 0px;
   box-shadow:
-    1px 1px @borders inset,
-    -1px -1px @theme_bg_color inset;
+    inset 1px 1px @well_inner_color,
+    inset -1px -1px @well_inner_far_color;
   background-color: @base_color;
   color: @text_color;
+}
+
+spinbutton:focus {
+  box-shadow: inset 0 0 0 1px @focus_color;
 }
 
 spinbutton:disabled {
@@ -467,76 +539,142 @@ radiobutton.text-button :disabled {
 
 check,
 .check {
-  -gtk-icon-source: url("assets/c_box.png");
-}
-
-check:disabled,
-.check:disabled {
-  -gtk-icon-source: url("assets/c_box_ins.png");
+  -gtk-icon-source: url("assets/beos_check.png");
 }
 
 check:active,
 check:checked,
 .check:active,
 .check:checked {
-  -gtk-icon-source: url("assets/c_box_checked.png");
+  -gtk-icon-source: url("assets/beos_check_checked.png");
+}
+
+check:indeterminate,
+.check:indeterminate {
+  -gtk-icon-source: url("assets/beos_check_mixed.png");
+}
+
+checkbutton:active > check {
+  -gtk-icon-source: url("assets/beos_check_pressed.png");
+}
+
+checkbutton:active > check:checked {
+  -gtk-icon-source: url("assets/beos_check_pressed_checked.png");
+}
+
+checkbutton:active > check:indeterminate {
+  -gtk-icon-source: url("assets/beos_check_pressed_mixed.png");
+}
+
+check:disabled,
+.check:disabled {
+  -gtk-icon-source: url("assets/beos_check_ins.png");
 }
 
 check:active:disabled,
 check:checked:disabled,
 .check:active:disabled,
 .check:checked:disabled {
-  -gtk-icon-source: url("assets/c_box_ins_checked.png");
-}
-
-check:indeterminate,
-.check:indeterminate {
-  -gtk-icon-source: url("assets/c_box_mixed.png");
+  -gtk-icon-source: url("assets/beos_check_ins_checked.png");
 }
 
 check:indeterminate:disabled,
 .check:indeterminate:disabled {
-  -gtk-icon-source: url("assets/c_box_ins_mixed.png");
+  -gtk-icon-source: url("assets/beos_check_ins_mixed.png");
 }
 
 radio,
 .radio {
-  -gtk-icon-source: url("assets/radio.png");
-}
-
-radio:disabled,
-.radio:disabled {
-  -gtk-icon-source: url("assets/radio_ins.png");
+  -gtk-icon-source: url("assets/beos_radio.png");
 }
 
 radio:active,
-radio:checked,
-.radio:active,
-.radio:checked {
-  -gtk-icon-source: url("assets/radio_checked.png");
+.radio:active {
+  -gtk-icon-source: url("assets/beos_radio_pressed.png");
 }
 
-radio:active:disabled,
-radio:checked:disabled,
-.radio:active:disabled,
-.radio:checked:disabled {
-  -gtk-icon-source: url("assets/radio_ins_checked.png");
+radio:checked,
+.radio:checked {
+  -gtk-icon-source: url("assets/beos_radio_checked.png");
+}
+
+radio:checked:active,
+.radio:checked:active {
+  -gtk-icon-source: url("assets/beos_radio_checked_pressed.png");
 }
 
 radio:indeterminate,
 .radio:indeterminate {
-  -gtk-icon-source: url("assets/radio_mixed.png");
+  -gtk-icon-source: url("assets/beos_radio_mixed.png");
+}
+
+radio:indeterminate:active,
+.radio:indeterminate:active {
+  -gtk-icon-source: url("assets/beos_radio_mixed_pressed.png");
+}
+
+radio:disabled,
+.radio:disabled {
+  -gtk-icon-source: url("assets/beos_radio_ins.png");
+}
+
+radio:checked:disabled,
+.radio:checked:disabled {
+  -gtk-icon-source: url("assets/beos_radio_ins_checked.png");
 }
 
 radio:indeterminate:disabled,
 .radio:indeterminate:disabled {
-  -gtk-icon-source: url("assets/radio_ins_mixed.png");
+  -gtk-icon-source: url("assets/beos_radio_ins_mixed.png");
 }
 
 menuitem check,
 menuitem radio {
   min-height: 15px;
   min-width: 15px;
+}
+
+menuitem check,
+menuitem check:active,
+menuitem check:disabled,
+modelbutton check,
+modelbutton check:active,
+modelbutton check:disabled {
+  -gtk-icon-source: none;
+}
+
+menuitem check:checked,
+modelbutton check:checked {
+  -gtk-icon-source: url("assets/beos_menu_checked.png");
+}
+
+menuitem check:indeterminate,
+modelbutton check:indeterminate {
+  -gtk-icon-source: url("assets/beos_menu_mixed.png");
+}
+
+menuitem:hover > check:checked,
+modelbutton:hover > check:checked,
+modelbutton:hover > box > check:checked,
+modelbutton:selected > box > check:checked {
+  -gtk-icon-source: url("assets/beos_menu_checked_hover.png");
+}
+
+menuitem:hover > check:indeterminate,
+modelbutton:hover > check:indeterminate,
+modelbutton:hover > box > check:indeterminate,
+modelbutton:selected > box > check:indeterminate {
+  -gtk-icon-source: url("assets/beos_menu_mixed_hover.png");
+}
+
+menuitem check:checked:disabled,
+modelbutton check:checked:disabled {
+  -gtk-icon-source: url("assets/beos_menu_checked_ins.png");
+}
+
+menuitem check:indeterminate:disabled,
+modelbutton check:indeterminate:disabled {
+  -gtk-icon-source: url("assets/beos_menu_mixed_ins.png");
 }
 
 view.content-view check:hover,

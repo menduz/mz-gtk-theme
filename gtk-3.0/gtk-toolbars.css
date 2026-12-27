@@ -39,7 +39,7 @@ toolbar:disabled {
   border-bottom: 0;
   border-top: 2px solid;
   color: @toolbar_fg_color;
-  -gtkwidget-window-dragging: true;
+  -GtkWidget-window-dragging: true;
   color: @toolbar_fg_color;
   background-color: @toolbar_bg_color;
   border-left: 2px solid;

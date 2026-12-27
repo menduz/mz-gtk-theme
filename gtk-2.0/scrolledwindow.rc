@@ -17,61 +17,70 @@ GtkScrolledWindow::scrollbars-within-bevel = 1
 		image
 		{
 			function = SHADOW
-			file = "assets/entry.png"
+			file = "assets/beos_frame_in.png"
 			border = {2, 2, 2, 2}
 			stretch	= TRUE
 			shadow = IN
 		}
+		image
+		{
+			function = SHADOW
+			file = "assets/beos_frame_out.png"
+			border = {2, 2, 2, 2}
+			stretch	= TRUE
+			shadow = OUT
+		}
 	}
 }
 
+# The column heading and the latch of a tree, as Olo draws them.
 style "list-header"
 {
-
-   engine "pixmap" 
+	engine "pixmap"
 	{
-
-    	image
-      		{
-        		function        	= BOX
-			recolorable    	= TRUE
-			state				= NORMAL
-			file            		= "assets/header.png"
-			border          	= { 4, 4, 4, 4 }
-			stretch         	= TRUE
-		}
-
-## Prelight
-		image 
-		{
-			function = BOX
-			state = PRELIGHT
-			file = "assets/header.png"
-			border = {5, 5, 5, 5}
-			stretch = TRUE
-		}
-
-## Insensitive
-		image 
-		{
-			function = BOX
-			state = INSENSITIVE
-			file = "assets/header.png"
-			border = {5, 5, 5, 5}
-			stretch = TRUE
-		}
-
-## Active
-		image 
+		image
 		{
 			function = BOX
 			state = ACTIVE
-			file = "assets/header.png"
-			border = {5, 5, 5, 5}
+			file = "assets/beos_heading_pressed_gtk2.png"
+			border = {2, 1, 2, 3}
 			stretch = TRUE
 		}
-
-
+		image
+		{
+			function = BOX
+			file = "assets/beos_heading_gtk2.png"
+			border = {2, 1, 2, 3}
+			stretch = TRUE
+		}
+		image
+		{
+			function = EXPANDER
+			state = SELECTED
+			expander_style = EXPANDED
+			overlay_file = "assets/beos_latch_open_selected.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = EXPANDER
+			state = SELECTED
+			overlay_file = "assets/beos_latch_closed_selected.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = EXPANDER
+			expander_style = EXPANDED
+			overlay_file = "assets/beos_latch_open.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = EXPANDER
+			overlay_file = "assets/beos_latch_closed.png"
+			overlay_stretch = FALSE
+		}
 	}
 }
 widget_class "*List" style "list-header"

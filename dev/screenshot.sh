@@ -34,8 +34,9 @@
 #     <demo>-gtk3.png          the window of gtk3-demo --run=<demo>
 #     <demo>-gtk4.png          the window of gtk4-demo --run=<demo>
 #
-# The demos are `builder` and `headerbar`. The window of `headerbar` has client
-# side decorations. The theme draws its frame, and the screenshot holds it.
+# The demos are `builder`, `headerbar` and `sidebar`. The window of `headerbar`
+# has client side decorations. The theme draws its frame, and the screenshot
+# holds it.
 
 set -euo pipefail
 
@@ -82,8 +83,9 @@ if [ -n "$demo_theme" ] && ! printf '%s\n' "${names[@]}" | grep -qxF -- "$demo_t
 fi
 
 # The demos of each toolkit. `builder` shows the widgets of a window.
-# `headerbar` shows a window with client side decorations.
-demos=(builder headerbar)
+# `headerbar` shows a window with client side decorations. `sidebar` shows a
+# stack sidebar.
+demos=(builder headerbar sidebar)
 
 # The size of the X server. The largest window of the screenshots fits in it.
 screen_size=1400x820
@@ -154,7 +156,7 @@ cat >"$XDG_CONFIG_HOME/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml" <<XML
 <channel name="xfwm4" version="1.0">
   <property name="general" type="empty">
     <property name="theme" type="string" value="${names[0]}"/>
-    <property name="title_font" type="string" value="MS Sans Serif Bold 8"/>
+    <property name="title_font" type="string" value="FreeSans Bold 9"/>
     <property name="use_compositing" type="bool" value="false"/>
     <property name="show_frame_shadow" type="bool" value="false"/>
     <property name="show_popup_shadow" type="bool" value="false"/>
@@ -318,7 +320,7 @@ use_theme() {
 [Settings]
 gtk-theme-name=$name
 gtk-icon-theme-name=$name
-gtk-font-name=MS Sans Serif 8
+gtk-font-name=FreeSans 9
 gtk-enable-animations=false
 gtk-cursor-blink=false
 gtk-xft-antialias=1
@@ -335,7 +337,7 @@ CSS
   cat >"$XDG_CONFIG_HOME/gtk-4.0/settings.ini" <<INI
 [Settings]
 gtk-icon-theme-name=$name
-gtk-font-name=MS Sans Serif 8
+gtk-font-name=FreeSans 9
 gtk-enable-animations=false
 gtk-cursor-blink=false
 gtk-font-rendering=manual
@@ -352,7 +354,7 @@ INI
   # font that the theme sets, and then no screenshot would show that fault.
   cat >"$work/gtkrc-2.0" <<RC
 include "$theme_dir/gtk-2.0/gtkrc"
-gtk-font-name = "MS Sans Serif 8"
+gtk-font-name = "FreeSans 9"
 # The Qt style of GTK2 takes the icons of the program from this key. Without
 # it a Qt window shows an empty button in place of each icon.
 gtk-icon-theme-name = "$name"

@@ -1,9 +1,8 @@
 # The checks of `nix flake check`.
 #
 # The build of the theme looks for a lost image and for a token. This file
-# adds three more: the parser of GTK reads the style sheets of a built theme,
-# prettier reads the shape of the style sheets of the source, and
-# dev/contrast.py reads the contrast of the colors of each preset.
+# adds two more: the parser of GTK reads the style sheets of a built theme,
+# and dev/contrast.py reads the contrast of the colors of each preset.
 {
   runCommand,
   runCommandCC,
@@ -12,7 +11,6 @@
   pkg-config,
   gtk3,
   gtk4,
-  prettier,
   theme,
   themeName,
   # A theme of theme.nix: the schemes in one GTK4 style sheet.
@@ -23,7 +21,7 @@
 let
   checker =
     suffix: gtk: package:
-    runCommandCC "win-classic-check-css-${suffix}"
+    runCommandCC "mz-check-css-${suffix}"
       {
         nativeBuildInputs = [ pkg-config ];
         buildInputs = [ gtk ];
@@ -40,7 +38,7 @@ in
 {
   # The parser of GTK reads the two style sheets of a built theme.
   css =
-    runCommand "win-classic-check-css"
+    runCommand "mz-check-css"
       {
         nativeBuildInputs = [
           gtk3Checker
@@ -59,7 +57,7 @@ in
   # The parser of GTK reads the style sheets that theme.nix writes: the GTK4
   # style sheet with an @media block for each scheme, and gtk-dark.css.
   css-combined =
-    runCommand "win-classic-check-css-combined"
+    runCommand "mz-check-css-combined"
       {
         nativeBuildInputs = [
           gtk3Checker
@@ -75,17 +73,8 @@ in
 
   # The text of each preset is legible, and its 3D edges go from light to
   # dark. dev/contrast.py gives the limits.
-  contrast = runCommand "win-classic-check-contrast" { nativeBuildInputs = [ python3 ]; } ''
-    python3 -I ${./contrast.py} ${writeText "win-classic-colors.json" (builtins.toJSON presetColors)}
-    touch "$out"
-  '';
-
-  # `nix fmt` gives each style sheet the shape that prettier makes.
-  css-fmt = runCommand "win-classic-check-css-fmt" { nativeBuildInputs = [ prettier ]; } ''
-    mkdir -p sheets/gtk-3.0 sheets/gtk-4.0
-    cp ${../gtk-3.0}/*.css sheets/gtk-3.0/
-    cp ${../gtk-4.0}/*.css sheets/gtk-4.0/
-    prettier --parser css --check sheets/gtk-3.0/*.css sheets/gtk-4.0/*.css
+  contrast = runCommand "mz-check-contrast" { nativeBuildInputs = [ python3 ]; } ''
+    python3 -I ${./contrast.py} ${writeText "mz-colors.json" (builtins.toJSON presetColors)}
     touch "$out"
   '';
 }

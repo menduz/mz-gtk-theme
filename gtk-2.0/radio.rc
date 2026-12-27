@@ -1,141 +1,172 @@
 ########################################################################
-# Radio buttons 
+# Radio buttons
 ########################################################################
 
+# Qt draws a radio button with OPTION, GTK2 with OPTION or CHECK. The shadow
+# gives the state: OUT not selected, IN selected, ETCHED_IN mixed. ACTIVE is
+# a pressed radio button.
 style "radio_button"
 {
-### Radio button ###	
-	engine "pixmap" 
+	engine "pixmap"
 	{
-		image 
+		image
 		{
-			function = CHECK
+			function = OPTION
 			shadow = OUT
-			state = NORMAL
-			overlay_file = "assets/radio.png"
+			state = INSENSITIVE
+			overlay_file = "assets/beos_radio_ins.png"
 			overlay_stretch = FALSE
 		}
 
-		image 
+		image
 		{
-			function = CHECK
-			shadow = IN
-			state = NORMAL
-			overlay_file = "assets/radio_checked.png"
-			overlay_stretch = FALSE
-		}
-		image 
-		{
-			function = CHECK
-			shadow = OUT
-			state = PRELIGHT
-			overlay_file = "assets/radio.png"
-			overlay_stretch = FALSE
-		}
-
-		image 
-		{
-			function = CHECK
-			shadow = IN
-			state = PRELIGHT
-			overlay_file = "assets/radio_checked.png"
-			overlay_stretch = FALSE
-		}
-		image 
-		{
-			function = CHECK
+			function = OPTION
 			shadow = OUT
 			state = ACTIVE
-			overlay_file = "assets/radio.png"
+			overlay_file = "assets/beos_radio_pressed.png"
 			overlay_stretch = FALSE
 		}
 
-		image 
+		image
 		{
-			function = CHECK
-			shadow = IN
-			state = ACTIVE
-			overlay_file = "assets/radio_checked.png"
+			function = OPTION
+			shadow = OUT
+			overlay_file = "assets/beos_radio.png"
 			overlay_stretch = FALSE
 		}
-		image 
+
+		image
+		{
+			function = OPTION
+			shadow = IN
+			state = INSENSITIVE
+			overlay_file = "assets/beos_radio_ins_checked.png"
+			overlay_stretch = FALSE
+		}
+
+		image
+		{
+			function = OPTION
+			shadow = IN
+			state = ACTIVE
+			overlay_file = "assets/beos_radio_checked_pressed.png"
+			overlay_stretch = FALSE
+		}
+
+		image
+		{
+			function = OPTION
+			shadow = IN
+			overlay_file = "assets/beos_radio_checked.png"
+			overlay_stretch = FALSE
+		}
+
+		image
+		{
+			function = OPTION
+			shadow = ETCHED_IN
+			state = INSENSITIVE
+			overlay_file = "assets/beos_radio_ins_mixed.png"
+			overlay_stretch = FALSE
+		}
+
+		image
+		{
+			function = OPTION
+			shadow = ETCHED_IN
+			state = ACTIVE
+			overlay_file = "assets/beos_radio_mixed_pressed.png"
+			overlay_stretch = FALSE
+		}
+
+		image
+		{
+			function = OPTION
+			shadow = ETCHED_IN
+			overlay_file = "assets/beos_radio_mixed.png"
+			overlay_stretch = FALSE
+		}
+
+		image
 		{
 			function = CHECK
 			shadow = OUT
 			state = INSENSITIVE
-			overlay_file = "assets/radio_ins.png"
+			overlay_file = "assets/beos_radio_ins.png"
 			overlay_stretch = FALSE
 		}
 
-		image 
+		image
+		{
+			function = CHECK
+			shadow = OUT
+			state = ACTIVE
+			overlay_file = "assets/beos_radio_pressed.png"
+			overlay_stretch = FALSE
+		}
+
+		image
+		{
+			function = CHECK
+			shadow = OUT
+			overlay_file = "assets/beos_radio.png"
+			overlay_stretch = FALSE
+		}
+
+		image
 		{
 			function = CHECK
 			shadow = IN
 			state = INSENSITIVE
-			overlay_file = "assets/radio_ins_checked.png"
+			overlay_file = "assets/beos_radio_ins_checked.png"
 			overlay_stretch = FALSE
 		}
 
-		image 
+		image
 		{
-			function = OPTION
-			shadow = OUT
-			overlay_file = "assets/radio.png"
-			overlay_stretch = FALSE
-		}
-
-		image 
-		{
-			function = OPTION
+			function = CHECK
 			shadow = IN
-			overlay_file = "assets/radio_checked.png"
+			state = ACTIVE
+			overlay_file = "assets/beos_radio_checked_pressed.png"
 			overlay_stretch = FALSE
 		}
 
-		image {
-		  function        = OPTION
-		  state           = NORMAL
-
-		  overlay_file    = "assets/radio_mixed.png"
-		  overlay_stretch = FALSE
+		image
+		{
+			function = CHECK
+			shadow = IN
+			overlay_file = "assets/beos_radio_checked.png"
+			overlay_stretch = FALSE
 		}
 
-		image {
-		  function        = OPTION
-		  state           = PRELIGHT
-
-		  overlay_file    = "assets/radio_mixed.png"
-		  overlay_stretch = FALSE
+		image
+		{
+			function = CHECK
+			shadow = ETCHED_IN
+			state = INSENSITIVE
+			overlay_file = "assets/beos_radio_ins_mixed.png"
+			overlay_stretch = FALSE
 		}
 
-		image {
-		  function        = OPTION
-		  state           = ACTIVE
-
-		  overlay_file    = "assets/radio_mixed.png"
-		  overlay_stretch = FALSE
+		image
+		{
+			function = CHECK
+			shadow = ETCHED_IN
+			state = ACTIVE
+			overlay_file = "assets/beos_radio_mixed_pressed.png"
+			overlay_stretch = FALSE
 		}
 
-		image {
-		  function        = OPTION
-		  state           = SELECTED
-
-		  overlay_file    = "assets/radio_mixed.png"
-		  overlay_stretch = FALSE
+		image
+		{
+			function = CHECK
+			shadow = ETCHED_IN
+			overlay_file = "assets/beos_radio_mixed.png"
+			overlay_stretch = FALSE
 		}
-
-		image {
-		  function        = OPTION
-		  state           = INSENSITIVE
-
-		  overlay_file    = "assets/radio_ins_mixed.png"
-		  overlay_stretch = FALSE
-		}
-
 	}
 }
 
 class "GtkRadio*" style "radio_button"
 class "GtkRadioMenuItem*" style "radio_button"
 class "GtkTreeView*" style "radio_button"
-

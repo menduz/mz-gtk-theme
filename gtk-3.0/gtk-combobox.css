@@ -1,31 +1,11 @@
 /* Combobox settings */
+/* The drop down field of BeOS is one raised face with its mark. A combo box
+   with an entry has the well of an entry and a field on its right. */
 combobox {
-  padding: 1px;
-  background-color: @base_color;
-  border-color: @borders;
-  border: 1px solid @dark_shadow;
-  border-bottom: 1px solid @light_shadow;
-  border-right: 1px solid @light_shadow;
-  border-radius: 0px;
-  box-shadow:
-    1px 1px @borders inset,
-    -1px -1px @theme_bg_color inset;
-}
-
-combobox :checked {
-  padding: 1px;
-  border-color: @borders;
-  border: 1px solid @dark_shadow;
-  border-bottom: 1px solid @light_shadow;
-  border-right: 1px solid @light_shadow;
-  border-radius: 0px;
-  box-shadow:
-    1px 1px @borders inset,
-    -1px -1px @theme_bg_color inset;
-}
-
-combobox:disabled {
-  background-color: @bg_color;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background-color: transparent;
 }
 
 combobox cellview,
@@ -35,10 +15,4 @@ combobox cellview:active,
 combobox cellview:hover {
   background-color: transparent;
   padding: 0px;
-  margin-top: -2px;
-  margin-bottom: -2px;
-}
-
-combobox > box {
-  margin: -2px;
 }

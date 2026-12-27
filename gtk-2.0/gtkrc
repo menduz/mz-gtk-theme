@@ -8,7 +8,10 @@ text_color:@basefg@\
 selected_bg_color:@selectedbg@\
 selected_fg_color:@selectedtext@\
 tooltip_bg_color:@tooltipbg@\
-tooltip_fg_color:@tooltipfg@"
+tooltip_fg_color:@tooltipfg@\
+menu_selected_bg_color:@menuselectedbg@\
+menu_selected_fg_color:@menuselectedtext@\
+menu_disabled_color:@menudisabled@"
 ### Begin ###
 
 include "paned.rc"
@@ -24,6 +27,7 @@ include "menubar.rc"
 include "spin.rc"
 include "toolbar.rc"
 include "scrolledwindow.rc"
+include "frame.rc"
 include "combobox.rc"
 include "custom_menubar.rc"
 include "panel.rc"
@@ -92,11 +96,12 @@ style "color-fix"
 
         bg[NORMAL] = @base_color
 
-  	fg[PRELIGHT] = @selected_fg_color
-  	fg[SELECTED] = @selected_fg_color
+  	fg[PRELIGHT] = @menu_selected_fg_color
+  	fg[SELECTED] = @menu_selected_fg_color
+  	fg[INSENSITIVE] = @menu_disabled_color
 
 
-	text[INSENSITIVE] = @disabled_fg_color
+	text[INSENSITIVE] = @menu_disabled_color
 
 	text[SELECTED] = @selected_fg_color
 }
@@ -116,7 +121,7 @@ style "progressbarfix" {
 
 	fg[ACTIVE] = @fg_color
 	fg[NORMAL] = @fg_color
-	fg[PRELIGHT] = @selected_fg_color
+	fg[PRELIGHT] = "@progresstext@"
 	fg[SELECTED] = @selected_fg_color
 	text[ACTIVE] = @selected_fg_color
 	text[NORMAL] = @fg_color
@@ -126,4 +131,6 @@ style "progressbarfix" {
 }
 
 class "GtkScrolledWindow*" style "scrolledwindow"
+# The Qt GTK2 styles draw the frame of a view with the style of this path.
+widget_class "*GtkScrolledWindow" style "scrolledwindow"
 class "GtkProgressBar*" style "progressbarfix"

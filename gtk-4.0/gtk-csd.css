@@ -12,29 +12,62 @@ window.background.dialog.csd {
   padding: 0;
   background-color: @bg_color;
   border: none;
-  box-shadow:
-    0 0 0 4px @borders,
-    -1px -1px 0 3px @bg_color,
-    0 -1px 0 3px @bg_color,
-    -1px 0 0 3px @bg_color,
-    0 0 0 3px @dark_shadow,
-    -1px -1px 0 2px @light_shadow,
-    0 -1px 0 2px @light_shadow,
-    -1px 0 0 2px @light_shadow,
-    0 0 0 2px @bg_color;
   border-radius: 0;
+  box-shadow:
+    0 0 0 5px @borders,
+    0 0 0 4px @dark_shadow,
+    -1px 0 0 3px @light_shadow,
+    0 -1px 0 3px @light_shadow,
+    -1px -1px 0 3px @light_shadow,
+    0 0 0 3px @bg_color,
+    0 0 0 1px @light_shadow,
+    -1px 0 0 0 @dark_shadow,
+    0 -1px 0 0 @dark_shadow,
+    -1px -1px 0 0 @dark_shadow;
+}
+
+window.csd:backdrop,
+window.background.csd:backdrop,
+window.background.dialog.csd:backdrop {
+  box-shadow:
+    0 0 0 5px @inactive_borders,
+    0 0 0 4px @inactive_dark_shadow,
+    -1px 0 0 3px @light_shadow,
+    0 -1px 0 3px @light_shadow,
+    -1px -1px 0 3px @light_shadow,
+    0 0 0 3px @bg_color,
+    0 0 0 1px @light_shadow,
+    -1px 0 0 0 @inactive_dark_shadow,
+    0 -1px 0 0 @inactive_dark_shadow,
+    -1px -1px 0 0 @inactive_dark_shadow;
 }
 
 window.solid-csd,
 window.background.solid-csd,
 window.background.dialog.solid-csd {
-  padding: 4px;
+  padding: 5px;
   background-color: @bg_color;
   border: none;
-  box-shadow:
-    2px 2px @light_shadow inset,
-    -2px -2px @dark_shadow inset,
-    1px 1px @bg_color inset,
-    -1px -1px @borders inset;
   border-radius: 0;
+  box-shadow:
+    inset 5px 5px @dark_shadow,
+    inset -5px -5px @light_shadow,
+    inset 4px 4px @bg_color,
+    inset -4px -4px @bg_color,
+    inset 2px 2px @light_shadow,
+    inset -2px -2px @dark_shadow,
+    inset 0 0 0 1px @borders;
+}
+
+window.solid-csd:backdrop,
+window.background.solid-csd:backdrop,
+window.background.dialog.solid-csd:backdrop {
+  box-shadow:
+    inset 5px 5px @inactive_dark_shadow,
+    inset -5px -5px @light_shadow,
+    inset 4px 4px @bg_color,
+    inset -4px -4px @bg_color,
+    inset 2px 2px @light_shadow,
+    inset -2px -2px @inactive_dark_shadow,
+    inset 0 0 0 1px @inactive_borders;
 }

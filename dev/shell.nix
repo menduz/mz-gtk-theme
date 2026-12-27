@@ -53,7 +53,7 @@ let
   # Print the colors that Chromium and Brave read from a scheme, for example
   # `preview-theme dark chromium-colors`.
   chromium-colors =
-    runCommandCC "win-classic-chromium-colors"
+    runCommandCC "mz-chromium-colors"
       {
         nativeBuildInputs = [ pkg-config ];
         buildInputs = [ gtk3 ];
@@ -81,7 +81,7 @@ mkShell {
 
   shellHook = ''
     cat <<'EOF'
-    win-classic-theme
+    mz-gtk-theme
 
       nix build .#<preset>      build one scheme, for example .#luna
       nix build .#screenshots   make the screenshots in the sandbox
@@ -89,7 +89,7 @@ mkShell {
       update-icon-sheets        draw all the icons of SE98 in screenshots/
       preview-theme <preset>    open the showcase window with a scheme
       chromium-colors           the colors that Chromium reads from GTK_THEME
-      win-classic-screenshot    the screenshot script, on a built theme
+      mz-screenshot    the screenshot script, on a built theme
       nix fmt                   format the Nix files
 
     The presets are the attributes of presets.nix.

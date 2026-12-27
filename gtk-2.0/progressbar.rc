@@ -4,10 +4,6 @@
 
 style "progressbar"
 {
-
-	
-
-
 	engine "pixmap"
 	{
 ### Trough ###
@@ -15,22 +11,11 @@ style "progressbar"
 		{
 			function = BOX
 			detail = "trough"
-			file = "assets/entry.png"
-			border = {5, 5, 5, 5}
+			file = "assets/beos_progress_trough.png"
+			border = {2, 2, 2, 2}
 			stretch	= TRUE
-			orientation	= HORIZONTAL
 		}
 
-		image
-		{
-			function = BOX
-			detail = "trough"
-			file = "assets/entry.png"
-			border = {5, 5, 5, 5}
-			stretch = TRUE
-			orientation	= VERTICAL
-		}
-		
 		image
 		{
 			function = SHADOW
@@ -39,14 +24,52 @@ style "progressbar"
 			border = {4, 4, 4, 4}
 			stretch	= TRUE
 		}
-		
+
 ### Progress ###
 		image
 		{
 			function = BOX
 			detail = "bar"
-			file = "assets/progressbar_horiz.png"
-			border = {4, 4, 4, 4}
+			file = "assets/beos_progress_cell.png"
+			border = {0, 0, 1, 0}
+			stretch	= TRUE
+		}
+
+		image
+		{
+			function = BOX
+			state = SELECTED
+			file = "assets/beos_progress_cell.png"
+			border = {0, 0, 1, 0}
+			stretch	= TRUE
+		}
+	}
+}
+
+# The bar goes 1 pixel inside the trough. Its image has the inner top and
+# left lines of the trough.
+style "progressbar-beos"
+{
+	xthickness = 1
+	ythickness = 1
+
+	engine "pixmap"
+	{
+		image
+		{
+			function = BOX
+			detail = "trough"
+			file = "assets/beos_progress_trough.png"
+			border = {2, 2, 2, 2}
+			stretch	= TRUE
+		}
+
+		image
+		{
+			function = BOX
+			detail = "bar"
+			file = "assets/beos_progress_bar_horiz.png"
+			border = {1, 0, 2, 1}
 			stretch	= TRUE
 			orientation	= HORIZONTAL
 		}
@@ -55,23 +78,13 @@ style "progressbar"
 		{
 			function = BOX
 			detail = "bar"
-			file = "assets/progressbar_vert.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_progress_bar_vert.png"
+			border = {2, 1, 1, 0}
 			stretch = TRUE
 			orientation	= VERTICAL
-		}
-		
-		image
-		{
-			function = BOX
-			state = SELECTED
-			border = {4, 4, 4, 4}
-			file = "assets/progressbar_horiz.png"
-			stretch	= TRUE
 		}
 	}
 }
 
-class "GtkProgressBar*" style "progressbar"
+class "GtkProgressBar*" style "progressbar-beos"
 class "GtkTreeView*" style "progressbar"
-

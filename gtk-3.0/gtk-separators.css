@@ -49,22 +49,18 @@ toolbar separator:backdrop {
   background-color: @dark_shadow;
 }
 
-/* The line goes from one 3D edge of the menu to the other, as in Windows. It
-   takes the same side space as an item, which is none. */
+/* The groove goes from one inner line of the frame of the menu to the other,
+   in the middle of a row of 10px. */
 
 menuitem separator,
-menu separator {
-  margin: 2px 0;
+menu separator,
+popover separator {
+  min-height: 1px;
+  margin: 4px 0 5px;
   border-width: 1px;
   border-style: none;
   box-shadow: 0px 1px @light_shadow;
-  background-color: @dark_shadow;
-}
-
-popover separator {
-  margin: 2px;
-  box-shadow: 0px 1px @light_shadow;
-  background-color: @dark_shadow;
+  background-color: @menu_groove_color;
 }
 
 menu separator + separator,

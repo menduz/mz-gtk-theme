@@ -13,8 +13,8 @@ style "button"
 		{
 			function = BOX
 			state = NORMAL
-			file = "assets/button.png"
-			border = {5, 5, 5, 5}
+			file = "assets/beos_button.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 
 		}
@@ -23,8 +23,8 @@ style "button"
 		{
 			function = BOX
 			state = PRELIGHT
-			file = "assets/button.png"
-			border = {5, 5, 5, 5}
+			file = "assets/beos_button_hover.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 		}
 
@@ -33,8 +33,8 @@ style "button"
 		{
 			function = BOX
 			state = INSENSITIVE
-			file = "assets/button.png"
-			border = {5, 5, 5, 5}
+			file = "assets/beos_button_disabled.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 		}
 
@@ -43,8 +43,8 @@ style "button"
 		{
 			function = BOX
 			state = ACTIVE
-			file = "assets/button_checked.png"
-			border = {5, 5, 5, 5}
+			file = "assets/beos_button_pressed.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 		}
 

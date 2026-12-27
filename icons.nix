@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation {
   version = "20260803";
 
   src = builtins.path {
-    name = "win-classic-icons";
+    name = "mz-icons";
     path = ./icons/SE98kde;
   };
 
@@ -149,8 +149,8 @@ stdenvNoCC.mkDerivation {
   '';
 
   meta = {
-    description = "The SE98kde action icons in the colors of a win-classic-theme scheme";
-    homepage = "https://github.com/menduz/win-classic-theme";
+    description = "The SE98kde action icons in the colors of a mz-gtk-theme scheme";
+    homepage = "https://github.com/menduz/mz-gtk-theme";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
   };

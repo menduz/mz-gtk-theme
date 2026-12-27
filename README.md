@@ -1,416 +1,171 @@
-# win-classic-theme
+# mz-gtk-theme
 
-A Windows 9x theme for GTK2, GTK3, GTK4, Xfwm4, KWin and Plasma. It is a Nix build of
-[Redmond97 SE](https://codeberg.org/Sliver_X/Redmond97-SE) by Sliver X.
+The controls of BeOS R5 for GTK2, GTK3, GTK4, Qt5 and Qt6, as the
+[Olo desktop](https://github.com/benmyles/olo) draws them: raised buttons with
+a gradient face, sunken wells for text and lists, the window frame of 5 pixels,
+slanted folder tabs, gray list selections, and antialiased Helvetica text.
+The colors come from presets: BeOS, the 27 other themes of Olo, and the
+Windows schemes of the theme that this one comes from,
+[win-classic-theme](https://github.com/menduz/win-classic-theme).
 
-[DEVELOPMENT.md](DEVELOPMENT.md) tells how the build works.
+All the images are made in the Nix build, from the colors of the preset.
+[DEVELOPMENT.md](DEVELOPMENT.md) tells how.
 
 ## Screenshots
 
-### `windows-standard`
+### `beos`
 
-![](screenshots/win-classic-standard.png)
+![The beos scheme: a window with its menu open](screenshots/mz-beos.png)
 
-![The GTK3 widgets of the windows-standard scheme](screenshots/win-classic-standard-widgets.png)
+![The GTK3 widgets of the beos scheme](screenshots/mz-beos-widgets.png)
 
-![The GTK4 widgets of the windows-standard scheme](screenshots/win-classic-standard-widgets-gtk4.png)
+![The Qt5 widgets of the beos scheme](screenshots/mz-beos-widgets-qt5.png)
 
-![The Qt5 widgets of the windows-standard scheme](screenshots/win-classic-standard-widgets-qt5.png)
+### `beos-dark`
 
-![The Qt6 widgets of the windows-standard scheme](screenshots/win-classic-standard-widgets-qt6.png)
+![The GTK3 widgets of the beos-dark scheme](screenshots/mz-beos-dark-widgets.png)
 
-### `dark`
+### The themes of Olo
 
-![](screenshots/win-classic-dark.png)
-
-![The GTK3 widgets of the dark scheme](screenshots/win-classic-dark-widgets.png)
-
-![The GTK4 widgets of the dark scheme](screenshots/win-classic-dark-widgets-gtk4.png)
-
-![The Qt5 widgets of the dark scheme](screenshots/win-classic-dark-widgets-qt5.png)
-
-![The Qt6 widgets of the dark scheme](screenshots/win-classic-dark-widgets-qt6.png)
+![The light scheme of each theme of Olo](screenshots/mz-olo-light.png)
 
 ## Presets
 
-Build one preset with its name:
+Build a preset with its name:
 
 ```bash
-nix build .#luna
+nix build .#beos
 ```
 
-| Preset                  | Windows scheme                                  |
-| ----------------------- | ----------------------------------------------- |
-| `windows-classic`       | the gray scheme of Windows 95 and 98            |
-| `windows-standard`      | the scheme of Windows 2000 and XP               |
-| `dark`                  | "Dusk Red", the dark scheme of this theme       |
-| `teal`                  | light and dark, "dark" with a teal tint         |
-| `midnight-professional` | "Midnight Professional", light and dark         |
-| `nt-graphite`           | "NT Graphite", light and dark                   |
-| `black-mesa`            | "Black Mesa", light and dark                    |
-| `eggplant`              | "Eggplant", light and dark                      |
-| `industrial-amber`      | "Industrial Amber", light and dark              |
-| `<name>-dark`           | the dark scheme of one of the six schemes above |
-| `luna`                  | Luna, the blue scheme of Windows XP             |
-| `luna-silver`           | Luna (Silver)                                   |
-| `luna-olive`            | Luna (Olive Green)                              |
-| `brick`                 | classic scheme "Brick"                          |
-| `desert`                | classic scheme "Desert"                         |
-| `lilac`                 | classic scheme "Lilac"                          |
-| `maple`                 | classic scheme "Maple"                          |
-| `marine`                | classic scheme "Marine"                         |
-| `plum`                  | classic scheme "Plum"                           |
-| `pumpkin`               | classic scheme "Pumpkin"                        |
-| `rainy-day`             | classic scheme "Rainy Day"                      |
-| `red-white-blue`        | classic scheme "Red White Blue"                 |
-| `rose`                  | classic scheme "Rose"                           |
-| `slate`                 | classic scheme "Slate"                          |
-| `spruce`                | classic scheme "Spruce"                         |
-| `storm`                 | classic scheme "Storm"                          |
-| `wheat`                 | classic scheme "Wheat"                          |
+| Preset                | Scheme                                                  |
+| --------------------- | ------------------------------------------------------- |
+| `beos`, `beos-dark`   | BeOS R5, light and dark                                 |
+| `olo-<theme>`         | a theme of Olo, and `olo-<theme>-dark`: `olo-classic`, `olo-platinum`, `olo-amiga`, `olo-aqua`, `olo-nord`, `olo-dracula`, `olo-solarized`, ... |
+| `windows-standard`    | Windows 2000 and XP                                     |
+| `windows-classic`     | Windows 95 and 98                                       |
+| `dark`, `teal`, `luna`, ... | the other Windows schemes of `presets.nix`        |
 
-The name of the theme below `share/themes` is `win-classic-<preset>`, with
-`win-classic-98` for `windows-classic` and `win-classic-standard` for
-`windows-standard`. The package of a preset with a `-dark` preset holds the
-two schemes, `win-classic-<preset>-light` and `win-classic-<preset>-dark`, and
-`win-classic-<preset>` with both. `nix build .#default` builds a theme with
-three schemes: refer to [The three schemes](#the-three-schemes).
+The theme below `share/themes` is `mz-<preset>`. The package of a preset with
+a dark preset holds `mz-<preset>-light`, `mz-<preset>-dark`, and
+`mz-<preset>` with both schemes in one GTK4 style sheet. `nix build .#default`
+builds `mz`, with a light, a dark and a high contrast scheme.
 
 ## Colors
 
-`.override` changes the colors of a package. A value here has priority over the
-value of the preset:
+`.override` changes the colors of a package. A color here has priority over the
+color of the preset:
 
 ```nix
-win-classic-theme.packages.${system}.luna.override (old: {
-  name = "win-luna-red";
+mz-gtk-theme.packages.${system}.beos.override (old: {
+  name = "mz-beos-green";
   colors = old.colors // {
-    activetitle = "#6c2525";
-    activetitle1 = "#6c2525";
+    activetitle = "#4caf50";
+    activetitle1 = "#81c784";
   };
 })
 ```
 
-The flake output `lib.${system}` gives the functions that build the theme.
-`mkScheme` makes one scheme from colors alone, and `mkTheme` puts three
-schemes in one theme:
+The main colors:
 
-```nix
-let
-  inherit (win-classic-theme.lib.${system}) mkScheme mkTheme presets;
-in
-mkTheme {
-  name = "win-luna";
-  light = mkScheme { name = "win-luna-day"; colors = presets.luna; };
-  dark = mkScheme { name = "win-luna-night"; colors = presets.dark; };
-}
-```
+| Name                | Function                                          |
+| ------------------- | ------------------------------------------------- |
+| `bgcolor`, `fgcolor` | the window and its text                          |
+| `basecolor`, `basefg` | text boxes and lists, and their text            |
+| `selectedbg`, `selectedtext` | a selected row and selected text         |
+| `border`, `highlight`, `shadow` | the outline and the two 3D edges      |
+| `activetitle`, `activetitle1`, `activetitletext` | the active title bar |
+| `inactivetitle`, `inactivetitletext` | the inactive title bar           |
+| `buttonface`        | the face of a button                              |
+| `accent`            | the filled part of a slider                       |
+| `focuscolor`        | the keyboard focus                                |
+| `statusbar`         | the fill of a progress bar                        |
+| `menubg`, `menuselectedbg`, `menuselectedtext` | menus                 |
+| `tooltipbg`, `tooltipfg` | tool tips                                    |
 
-| Name                | Default     | Function                        |
-| ------------------- | ----------- | ------------------------------- |
-| `bgcolor`           | `#303131`   | 3D objects, window background   |
-| `fgcolor`           | `#dddddd`   | text on 3D objects              |
-| `border`            | `#060606`   | borders                         |
-| `selectedbg`        | `#6c2525`   | selection background            |
-| `selectedtext`      | `#dddddd`   | selection text                  |
-| `activetitle`       | `#6c2525`   | active title bar                |
-| `activetitle1`      | `#6c2525`   | second color of the title bar   |
-| `activetitletext`   | `#dddddd`   | active title bar text           |
-| `inactivetitle`     | `#434444`   | inactive title bar              |
-| `inactivetitletext` | `#8d8d8d`   | inactive title bar text         |
-| `basecolor`         | `#1e2426`   | text boxes and lists            |
-| `basefg`            | `#dddddd`   | text in text boxes and lists    |
-| `tooltipbg`         | `#ffe0a8`   | tool tip background             |
-| `tooltipfg`         | `#000000`   | tool tip text                   |
-| `buttonscolor`      | `#dddddd`   | window button glyphs            |
-| `desktop`           | `#29272b`   | desktop, below the windows      |
+Give each color as `#rrggbb`. A color that a preset does not give takes a value
+from the other colors. `dev/contrast.py` checks the contrast of each preset.
 
-Give each color as a six digit hex value with a `#` in front. The build
-calculates the two 3D edges and the disabled text from `bgcolor`. See
-[DEVELOPMENT.md](DEVELOPMENT.md) for those three colors, for `name` and for
-`titlebarButtons`.
+## NixOS and Home Manager
 
-## Modules
-
-A desktop session has a system part and a user part, so the flake gives two
-modules. Both read the same options below `programs.win-classic-theme`, so a
-configuration declares the same block in each one.
-
-| Module                       | What it writes                                                                           |
-| ---------------------------- | ---------------------------------------------------------------------------------------- |
-| `nixosModules.default`       | `/etc/xdg/gtk-{3,4}.0/settings.ini`, the theme                                            |
-| `homeManagerModules.default` | the GTK files of the user, the style sheet, the cursor, the Qt style, the GSettings keys |
-
-The NixOS module alone gives a themed session. The Home Manager module adds
-the files that only a user has, such as `~/.gtkrc-2.0` for the GTK2 style of
-Qt.
-
-`light`, `dark` and `contrast` give the color schemes, and `variant` names the
-one that the session starts with.
+A session has a system part and a user part, so the flake gives two modules
+with the same options below `programs.mz-gtk-theme`. Give the same block to
+both:
 
 ```nix
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
-    win-classic-theme.url = "github:menduz/win-classic-theme";
+    mz-gtk-theme.url = "github:menduz/mz-gtk-theme";
   };
 
   outputs =
-    { nixpkgs, home-manager, win-classic-theme, ... }:
+    { nixpkgs, home-manager, mz-gtk-theme, ... }:
     let
-      # The same block for both modules.
       theme = {
         enabled = true;
         variant = "light";
-        light.preset = "windows-standard";
-        dark.preset = "dark";
-        baseFontSize = 8;
+        light.preset = "beos";
+        dark.preset = "beos-dark";
       };
     in
     {
       nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          win-classic-theme.nixosModules.default
+          mz-gtk-theme.nixosModules.default
           home-manager.nixosModules.home-manager
-          {
-            programs.win-classic-theme = theme;
+          (
+            { pkgs, ... }:
+            {
+              programs.mz-gtk-theme = theme;
 
-            # The theme installs no font. It draws with the family below.
-            fonts.packages = [
-              win-classic-theme.packages.x86_64-linux.ms-sans-serif
-            ];
-            fonts.fontconfig.defaultFonts.sansSerif = [ "MS Sans Serif" ];
+              # The theme installs no font: it takes the first family of
+              # this list. FreeSans is a Helvetica, as the Swis721 of BeOS.
+              fonts.packages = [ pkgs.freefont_ttf ];
+              fonts.fontconfig.defaultFonts.sansSerif = [ "FreeSans" ];
 
-            home-manager.users.alice = {
-              imports = [ win-classic-theme.homeManagerModules.default ];
-              # The NixOS module already installs the theme.
-              programs.win-classic-theme = theme // { installPackages = false; };
-            };
-          }
+              home-manager.users.alice = {
+                imports = [ mz-gtk-theme.homeManagerModules.default ];
+                programs.mz-gtk-theme = theme // { installPackages = false; };
+              };
+            }
+          )
         ];
       };
     };
 }
 ```
 
-The overlay also puts `win-classic-theme` and `ms-sans-serif` in `pkgs` for a
-configuration that wants a package alone:
+| Module                       | What it writes                                                        |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `nixosModules.default`       | the theme, `/etc/xdg/gtk-{3,4}.0/settings.ini`                         |
+| `homeManagerModules.default` | the GTK files of the user, `~/.gtkrc-2.0` for Qt, the cursor, GSettings |
+
+`light`, `dark` and `contrast` take a `preset` and single `colors`. `variant`
+gives the scheme at the start of a session; `gsettings set
+org.gnome.desktop.interface gtk-theme mz-dark` changes it while the session
+runs. `baseFontSize` (9) gives the size of the text, in points.
+[DEVELOPMENT.md](DEVELOPMENT.md) gives the other options.
+
+The overlay puts `mz-gtk-theme` in `pkgs`:
 
 ```nix
-{ nixpkgs.overlays = [ win-classic-theme.overlays.default ]; }
-```
-
-### The three schemes
-
-A theme holds a light scheme, a dark scheme and a high contrast scheme:
-
-```nix
-programs.win-classic-theme = {
-  enabled = true;
-  name = "win-classic";
-  variant = "dark";
-
-  light.preset = "windows-standard"; # Windows XP "Windows Standard"
-  dark.preset = "dark"; # Redmond97 SE "Dusk Red"
-  contrast = null;
-};
-```
-
-A scheme takes two keys:
-
-| Key      | Meaning                                                  |
-| -------- | -------------------------------------------------------- |
-| `preset` | the name of a scheme in `presets.nix`                    |
-| `colors` | single colors, which win over the same color of `preset` |
-
-A scheme that is null takes the colors of another one. A configuration that
-gives only `dark` gets the dark scheme in all three. When `contrast` is null,
-the high contrast scheme follows the color scheme.
-
-The theme has these directories below `share/themes`:
-
-| Name                    | Contents                                                       |
-| ----------------------- | -------------------------------------------------------------- |
-| `win-classic-light`     | the light scheme                                               |
-| `win-classic-dark`      | the dark scheme                                                |
-| `win-classic-contrast`  | the high contrast scheme                                       |
-| `win-classic`           | the three schemes in one GTK4 style sheet; else the light one  |
-
-GTK2, GTK3, GTK4, Xfwm4 and rofi select a scheme by its name. The GTK4 style
-sheet of `win-classic` holds a block for `@media (prefers-color-scheme: dark)`
-and one for `@media (prefers-contrast: more)`. Thus a program with that theme
-follows the color scheme and the contrast of the desktop, also while it runs.
-
-The theme of each scheme also holds an icon theme below `share/icons/<name>`:
-the action icons of SE98kde in the colors of the scheme. The icons of the window
-buttons come from SE98. The theme inherits SE98, which looks for missing icons
-in Chicago95, then Papirus symbolic icons, then Adwaita.
-
-A scheme can also start from a preset and change single colors:
-
-```nix
-dark = {
-  preset = "dark";
-  colors = {
-    activetitle = "#1a3a6c";
-    activetitle1 = "#2a5a9c";
-  };
-};
-```
-
-### A program that libadwaita draws
-
-libadwaita reads a theme only from `GTK_THEME`. Give it the theme with the
-three schemes, for that program alone:
-
-```sh
-GTK_THEME=win-classic ghostty
-```
-
-Do not set `GTK_THEME` for the session. GTK3 and GTK4 then read no theme from
-GSettings, and stay on one scheme.
-
-### The scheme of a running session
-
-`variant` gives the scheme of a new session. A running session takes another
-scheme from these values, and none of them needs a rebuild:
-
-| Value                                              | Who reads it                                |
-| -------------------------------------------------- | ------------------------------------------- |
-| `org.gnome.desktop.interface gtk-theme`            | GTK3, GTK4, kwm and rofi                    |
-| `org.gnome.desktop.interface icon-theme`           | GTK3 and GTK4                               |
-| `org.gnome.desktop.interface color-scheme`         | libadwaita, a program that follows dark     |
-| `org.gnome.desktop.a11y.interface high-contrast`   | libadwaita, through the settings portal     |
-
-A script that changes to the light scheme sets the four:
-
-```sh
-gsettings set org.gnome.desktop.interface gtk-theme win-classic-light
-gsettings set org.gnome.desktop.interface icon-theme win-classic-light
-gsettings set org.gnome.desktop.interface color-scheme prefer-light
-gsettings set org.gnome.desktop.a11y.interface high-contrast false
-```
-
-A GTK3 or GTK4 program that runs takes the new scheme at once. GTK finds a
-theme in `$XDG_DATA_DIRS/themes`, so the theme must be in a profile.
-`installPackages` puts it there.
-
-GTK 4.22 reads the color scheme from the settings portal at the start, but
-applies it to `@media (prefers-color-scheme)` only after the first change. A
-GTK4 program without libadwaita that starts with the dark scheme thus shows the
-light rules of `win-classic`. libadwaita gives the color scheme to GTK itself,
-so a libadwaita program has no such fault. A GTK4 program without libadwaita
-reads the theme of its scheme by name, and does not use `win-classic`.
-
-### Options
-
-| Option                      | Default            | Meaning                                            |
-| --------------------------- | ------------------ | -------------------------------------------------- |
-| `enabled`                   | `false`            | whether the module writes anything                  |
-| `name`                      | `"win-classic"`    | the name of the theme below `share/themes`          |
-| `light`, `dark`, `contrast` | `null`             | the schemes; refer to "The three schemes"           |
-| `variant`                   | `"dark"`           | `light`, `dark` or `contrast`: the start scheme     |
-| `titlebarButtons`           | all                | the buttons of a title bar                          |
-| `decorationLayout`          | that of the theme  | `gtk-decoration-layout`, the buttons that GTK draws |
-| `windowManagerButtonLayout` | that of the theme  | the buttons that the window manager draws           |
-| `baseFontSize`              | `8`                | the size of the interface font, in points           |
-| `iconTheme`                 | that of the scheme | SE98, Chicago95, Papirus symbolic, then Adwaita     |
-| `cursorTheme`               | Adwaita 16         | the cursor theme                                    |
-| `fontRendering`             | 96 dpi, hintslight | antialias, hinting, subpixel order and dpi          |
-| `gtk3Settings`              | `{ }`              | keys to add to the GTK3 settings, or to replace     |
-| `gtk4Settings`              | `{ }`              | keys to add to the GTK4 settings, or to replace     |
-| `extraCss`                  | `""`               | style sheet rules below the theme                   |
-| `installPackages`           | `true`             | whether the theme goes into the profile             |
-
-Xfwm4 reads the theme by name. Set the same name in the property
-`/general/theme` of the channel `xfwm4`.
-
-KWin reads the decoration from `share/aurorae/themes/<name>`. Select it in
-System Settings, or write these keys in `~/.config/kwinrc`:
-
-```ini
-[org.kde.kdecoration2]
-library=org.kde.kwin.aurorae.v2
-theme=__aurorae__svg__win-classic-standard
-ButtonsOnLeft=M
-ButtonsOnRight=IAX
-```
-
-Plasma reads the panel style from `share/plasma/desktoptheme/<name>`. Select
-it in System Settings, or write these keys in `~/.config/plasmarc`:
-
-```ini
-[Theme]
-name=win-classic-standard
-```
-
-### The interface font
-
-The theme names no font and installs none. It takes the first family of
-`fonts.fontconfig.defaultFonts.sansSerif` and writes it in the GTK settings, in
-`~/.gtkrc-2.0` for the GTK2 style of Qt, and in the title bar of a GTK4
-program. `baseFontSize` gives the size, in points. Thus a program that reads a
-GTK setting and a program that asks fontconfig alone draw with one font.
-
-Windows 9x draws its interface with MS Sans Serif at 8 points. `fonts/` holds
-that font, and the flake gives it as `packages.<system>.ms-sans-serif`:
-
-```nix
-{
-  fonts.packages = [ win-classic-theme.packages.x86_64-linux.ms-sans-serif ];
-  fonts.fontconfig.defaultFonts.sansSerif = [ "MS Sans Serif" ];
-}
-```
-
-The font draws a pixel grid, so a web page and a document also get that grid. A
-configuration that wants that grid in the interface alone names another family
-in the list, and the theme then follows it:
-
-```nix
-{ fonts.fontconfig.defaultFonts.sansSerif = [ "DejaVu Sans" ]; }
-```
-
-A standalone Home Manager reads no NixOS option. It gets the family of
-`osConfig` when Home Manager runs as a NixOS module, and `sans-serif` when it
-runs alone; fontconfig then selects the font.
-
-### A program that draws its own scroll bar
-
-GTK4 draws a scroll bar on top of the content. The theme paints the trough with
-a dither image, which then hides the text below the bar.
-`config.programs.win-classic-theme.scrollbarCss` is a style sheet that shows
-the slider alone. Give the file to such a program, for example with the
-`gtk-custom-css` key of Ghostty.
-
-## rofi
-
-Each scheme has a rofi theme with the menu style: a raised 3D frame, a sunken
-text box and the selection color on the selected row. The file is
-`share/themes/<name>/rofi/win-classic.rasi` in the package of the scheme. The
-theme gives no font, so rofi uses its own `font` setting.
-
-```nix
-programs.rofi.theme =
-  "${win-classic-theme.packages.${system}.dark}/share/themes/win-classic-dark/rofi/win-classic.rasi";
+{ nixpkgs.overlays = [ mz-gtk-theme.overlays.default ]; }
 ```
 
 ## License
 
-GPL 3. See `LICENSE`. The images and the style sheets come from Redmond97 SE by
-Sliver X.
+GPL 3, refer to `LICENSE`. The images and the style sheets come from
+win-classic-theme and from Redmond97 SE by Sliver X.
 
-`fonts/` holds the interface font, the FontStruction "MS Sans Serif" and
-"MS Sans Serif Bold" by "lou", under a
-[Creative Commons Attribution Share Alike 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
-license. Each directory keeps the license and the readme of the author beside
-the font file, as that license asks.
+The look of the controls and the palettes of `olo.nix` come from the Olo
+desktop, under the MIT license: `LICENSE.olo` holds its notice.
 
 `icons/SE98kde/` holds the action icons of
-[SE98KDE](https://github.com/Dejweed/SE98KDE) by Dejweed, commit `929a9a1`,
-under the GPL 2. The directory keeps the license and the readme of the author.
-The build writes the colors of the scheme in the icons.
-
-The SE98 package copies only the symbolic icons of Papirus into a separate
-fallback theme. Papirus is licensed under the GPL 3.
+[SE98KDE](https://github.com/Dejweed/SE98KDE) by Dejweed, under the GPL 2, with
+the license and the readme of the author. `fonts/` holds "MS Sans Serif" by
+"lou", under the
+[Creative Commons Attribution Share Alike 3.0](http://creativecommons.org/licenses/by-sa/3.0/)
+license, with the license and the readme of the author. The SE98 package
+copies the symbolic icons of Papirus (GPL 3) into a fallback theme.

@@ -89,7 +89,7 @@ let
 in
 {
   sheets =
-    runCommand "win-classic-icon-sheets"
+    runCommand "mz-icon-sheets"
       {
         nativeBuildInputs = [
           librsvg

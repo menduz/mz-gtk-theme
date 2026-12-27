@@ -2,26 +2,15 @@
 
 .menu,
 menu {
-  /* Windows puts the first item against the frame. The 1px keeps the inset 3D
-     edge, which the selection bar of the first item would cover. */
-  padding: 1px 2px;
-  border-top: 1px solid @bg_color;
-  border-bottom: 1px solid @borders;
-  border-left: 1px solid @bg_color;
-  border-right: 1px solid @borders;
-  box-shadow:
-    inset 1px 1px @light_shadow,
-    inset -1px -1px @dark_shadow;
-  background-color: @theme_bg_color;
-  color: @fg_color;
-}
-
-combobox menu,
-combox .menu {
+  /* The selection bar and the separators go between the two inner lines of
+     the frame. GTK puts the items 1px into the padding on each side. */
+  padding: 6px 2px;
   border: 1px solid @borders;
-  box-shadow: none;
-  background-color: @base_color;
-  padding: 0px;
+  box-shadow:
+    inset -1px -1px @menu_far_color,
+    inset 1px 1px @light_shadow;
+  background-color: @menu_ground_color;
+  color: @fg_color;
 }
 
 /* Force initial font instead of repsecting parent widget font */
@@ -34,103 +23,133 @@ popover.background.touch-selection,
   font: initial;
 }
 
-/* Adjust padding so selected itmes fit inside menu borders.
-   The vertical space is in the padding of the `menu` node. Do not use
+/* The vertical space is in the padding of the `menu` node. Do not use
    `:first-child` and `:last-child` margins. GTK re-evaluates those selectors
    when the sibling list changes, and the menu then moves by 2px.
 
-   The item has no side margin. Windows draws the selection bar on the full
-   width of the menu, from one 3D edge to the other. The 2px side padding of
-   the `menu` node keeps the edges visible. The side padding of the item holds
-   the label and the accelerator away from the edges, and the bar keeps the
-   full width. */
+   The item has no side margin: the selection bar goes from one inner line of
+   the frame to the other. The side padding of the item holds the check mark,
+   the label and the accelerator at their columns. */
 
 menu menuitem {
   margin: 0;
-  padding: 4px 6px;
+  padding: 3px 9px 3px 2px;
 }
 
-combobox menuitem,
-combobox menuitem {
-  margin: 1px;
+/* The cell of a combo box has a padding of its own. */
+
+combobox menu menuitem {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+menu menuitem check,
+menu menuitem radio {
+  margin: -2px 3px -2px 0;
 }
 
 /* Menu item states */
 
 menuitem:active,
 menuitem:hover {
-  background-color: @theme_selected_bg_color;
-  color: @theme_selected_fg_color;
+  background-color: @menu_selected_bg_color;
+  color: @menu_selected_fg_color;
 }
 
 menuitem:disabled {
-  color: @disabled_fg_color;
-  text-shadow: 1px 1px @light_shadow;
+  color: @menu_disabled_color;
 }
 
 toolbar menubar {
-  -gtktoolbar-button-relief: normal;
+  -GtkToolbar-button-relief: normal;
 }
 
-/* Style menubar to match toolbars */
+/* The menu bar: a light line on the top and left, and a dark foot. */
 
 menubar,
 .menubar {
-  -gtkwidget-window-dragging: true;
+  -GtkWidget-window-dragging: true;
   margin: 0;
-  padding: 1px;
-  padding-top: 0;
-  margin-bottom: 0;
-  background-color: @toolbar_bg_color;
-  border-top: 0px solid;
-  border-bottom: 0;
-  border-right: 0;
-  border-left: 0;
-  background-color: @menubar_bg_color;
+  padding: 1px 0 1px 8px;
+  border: none;
+  box-shadow:
+    inset 1px 1px @light_shadow,
+    inset 0 -1px @menu_bar_shadow_color;
+  background-color: @menu_bar_color;
   color: @menubar_fg_color;
 }
 
 menubar > menuitem,
 .menubar > menuitem {
   margin: 0px;
-  padding: 4px 6px;
+  padding: 5px 8px;
   border: none;
   color: @menubar_fg_color;
   background-color: transparent;
 }
 
-/* Make selected menubar items appear as toolbar buttons */
-
 menubar > menuitem:hover,
 .menubar > menuitem:hover {
-  color: @menubar_fg_color;
-  border-color: @menubar_bg_color;
-  background-color: @button_bg_color;
+  color: @menu_selected_fg_color;
+  background-color: @menu_selected_bg_color;
   background-image: none;
-  box-shadow:
-    inset 1px 1px @dark_shadow,
-    inset -1px -1px @light_shadow;
+  box-shadow: none;
 }
 
 /* Menubar item states */
 
 menubar > menuitem:disabled,
 .menubar > menuitem:disabled {
-  text-shadow: 1px 1px @light_shadow;
-  color: @theme_disabled_fg_color;
+  color: @menu_disabled_color;
   background-color: transparent;
 }
 
 menuitem accelerator {
-  color: alpha(currentColor, 0.55);
-}
-
-menuitem accelerator:hover {
-  color: alpha(@theme_selected_fg_color, 0.8);
+  color: inherit;
 }
 
 menuitem accelerator:disabled {
-  color: @theme_disabled_fg_color;
+  color: @menu_disabled_color;
+}
+
+/* The triangle of a submenu has the color of the label. */
+
+menu menuitem arrow:dir(ltr),
+.menu menuitem arrow:dir(ltr) {
+  min-width: 12px;
+  min-height: 12px;
+  margin-left: 10px;
+  margin-right: -1px;
+  -gtk-icon-source: url("assets/beos_menu_arrow_right.png");
+}
+
+menu menuitem:hover > arrow:dir(ltr),
+.menu menuitem:hover > arrow:dir(ltr) {
+  -gtk-icon-source: url("assets/beos_menu_arrow_right_hover.png");
+}
+
+menu menuitem:disabled > arrow:dir(ltr),
+.menu menuitem:disabled > arrow:dir(ltr) {
+  -gtk-icon-source: url("assets/beos_menu_arrow_right_ins.png");
+}
+
+menu menuitem arrow:dir(rtl),
+.menu menuitem arrow:dir(rtl) {
+  min-width: 12px;
+  min-height: 12px;
+  margin-right: 10px;
+  margin-left: -1px;
+  -gtk-icon-source: url("assets/beos_menu_arrow_left.png");
+}
+
+menu menuitem:hover > arrow:dir(rtl),
+.menu menuitem:hover > arrow:dir(rtl) {
+  -gtk-icon-source: url("assets/beos_menu_arrow_left_hover.png");
+}
+
+menu menuitem:disabled > arrow:dir(rtl),
+.menu menuitem:disabled > arrow:dir(rtl) {
+  -gtk-icon-source: url("assets/beos_menu_arrow_left_ins.png");
 }
 
 /* Hamburger menus */
@@ -138,13 +157,24 @@ menuitem accelerator:disabled {
 popover,
 .csd popover {
   border-radius: 0;
-  padding: 3px;
-  box-shadow: none;
+  padding: 5px 1px;
   border: 1px solid @borders;
-  border-left: 1px solid @light_shadow;
-  border-top: 1px solid @light_shadow;
   box-shadow:
-    -1px -1px @bg_color,
-    -1px -1px @dark_shadow inset;
-  background-color: @bg_color;
+    inset -1px -1px @menu_far_color,
+    inset 1px 1px @light_shadow;
+  background-color: @menu_ground_color;
+}
+
+popover modelbutton {
+  padding: 3px 13px 3px 2px;
+}
+
+popover modelbutton:hover {
+  background-color: @menu_selected_bg_color;
+  color: @menu_selected_fg_color;
+}
+
+popover modelbutton:disabled {
+  color: @menu_disabled_color;
+  text-shadow: none;
 }

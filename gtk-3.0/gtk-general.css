@@ -1,18 +1,18 @@
 * {
-  -gtkscrollbar-has-backward-stepper: true;
-  -gtkscrollbar-has-forward-stepper: true;
-  -gtkscrollbar-has-secondary-backward-stepper: false;
-  -gtkscrollbar-has-secondary-forward-stepper: false;
-  -gtkscrolledwindow-scrollbar-spacing: 0;
-  -gtkscrolledwindow-scrollbars-within-bevel: 1;
-  -gtktextview-error-underline-color: @error_color;
-  -gtktoolbutton-icon-spacing: 6;
-  -gtktoolitemgroup-expander-size: 11;
-  -gtkwidget-text-handle-width: 20;
-  -gtkwidget-text-handle-height: 20;
-  -gtkdialog-button-spacing: 10;
-  -gtkdialog-action-area-border: 0;
-  -gtktreeview-expander-size: 8;
+  -GtkScrollbar-has-backward-stepper: true;
+  -GtkScrollbar-has-forward-stepper: true;
+  -GtkScrollbar-has-secondary-backward-stepper: false;
+  -GtkScrollbar-has-secondary-forward-stepper: false;
+  -GtkScrolledWindow-scrollbar-spacing: 0;
+  -GtkScrolledWindow-scrollbars-within-bevel: 1;
+  -GtkTextView-error-underline-color: @error_color;
+  -GtkToolButton-icon-spacing: 6;
+  -GtkToolItemGroup-expander-size: 11;
+  -GtkWidget-text-handle-width: 20;
+  -GtkWidget-text-handle-height: 20;
+  -GtkDialog-button-spacing: 10;
+  -GtkDialog-action-area-border: 0;
+  -GtkTreeView-expander-size: 8;
   background-clip: padding-box;
   outline-width: 1px;
   outline-offset: 0;
@@ -168,12 +168,35 @@ viewport > grid > scrolledwindow {
 treeview {
   background-color: @base_color;
   color: @fg_color;
-  -treeview-vertical-separator: 0;
+  -GtkTreeView-vertical-separator: 0;
 }
 
 treeview.view:selected,
 treeview.view:selected:focus {
   color: @theme_selected_fg_color;
+}
+
+treeview.view {
+  border-top-color: @grid_line_color;
+  border-left-color: @grid_line_color;
+  -GtkTreeView-grid-line-pattern: "";
+}
+
+treeview.view:selected:backdrop {
+  color: @text_color;
+  background-color: @selection_unfocused_color;
+}
+
+treeview.view.expander {
+  color: @text_color;
+}
+
+treeview.view.expander:selected {
+  color: @theme_selected_fg_color;
+}
+
+treeview.view.expander:selected:backdrop {
+  color: @text_color;
 }
 
 /* Lists */
@@ -209,33 +232,158 @@ list row:selected:backdrop {
   background-color: @theme_unfocused_selected_bg_color;
 }
 
-/* Side bar */
+/* Side bar: the window a shade darker, a line on the edge to the content, and
+   rows with no line. The selected row is darker while the list has the
+   keyboard. */
 
-.sidebar list {
-  padding: 1px;
+placessidebar,
+stacksidebar,
+.sidebar:not(separator) {
+  border-style: none;
+  border-right: 1px solid @sidebar_edge_color;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: @sidebar_ground_color;
+  color: @fg_color;
+}
+
+placessidebar:dir(rtl),
+stacksidebar:dir(rtl),
+.sidebar:not(separator):dir(rtl),
+.sidebar.right:not(separator) {
+  border-right-style: none;
+  border-left: 1px solid @sidebar_edge_color;
+}
+
+placessidebar viewport,
+stacksidebar viewport,
+.sidebar viewport,
+placessidebar list,
+stacksidebar list,
+.sidebar list,
+.navigation-sidebar {
+  padding: 0;
+  border: none;
+  background-color: @sidebar_ground_color;
+  color: @fg_color;
+}
+
+placessidebar list,
+stacksidebar list,
+.sidebar list,
+.navigation-sidebar {
+  padding-top: 6px;
+}
+
+placessidebar list > row,
+stacksidebar list > row,
+.sidebar list > row,
+.navigation-sidebar > row {
+  min-height: 24px;
+  padding: 0 16px;
+  border: none;
+  outline-style: none;
+  box-shadow: none;
+  background: none;
+  color: @fg_color;
+}
+
+placessidebar list > row,
+placessidebar .navigation-sidebar > row {
+  padding: 0;
+}
+
+placessidebar list > row > revealer {
+  padding: 0 16px;
+}
+
+placessidebar list > row image.sidebar-icon:dir(ltr) {
+  padding-right: 6px;
+}
+
+placessidebar list > row image.sidebar-icon:dir(rtl) {
+  padding-left: 6px;
+}
+
+stacksidebar list > row > label {
+  padding: 0;
+}
+
+placessidebar list > row:hover,
+stacksidebar list > row:hover,
+.sidebar list > row:hover,
+.navigation-sidebar > row:hover {
+  background-color: @sidebar_hover_color;
+}
+
+placessidebar list > row:selected,
+placessidebar list > row:selected:hover,
+placessidebar list > row:selected:backdrop,
+placessidebar list > row:selected:focus:backdrop,
+stacksidebar list > row:selected,
+stacksidebar list > row:selected:hover,
+stacksidebar list > row:selected:backdrop,
+stacksidebar list > row:selected:focus:backdrop,
+.sidebar list > row:selected,
+.sidebar list > row:selected:hover,
+.sidebar list > row:selected:backdrop,
+.sidebar list > row:selected:focus:backdrop,
+.navigation-sidebar > row:selected,
+.navigation-sidebar > row:selected:hover,
+.navigation-sidebar > row:selected:backdrop,
+.navigation-sidebar > row:selected:focus:backdrop,
+treeview.sidebar.view:selected,
+treeview.sidebar.view:selected:backdrop,
+treeview.sidebar.view:selected:focus:backdrop {
+  background-color: @sidebar_selected_color;
+  color: @fg_color;
+}
+
+placessidebar list > row:selected:focus,
+stacksidebar list > row:selected:focus,
+.sidebar list > row:selected:focus,
+.navigation-sidebar > row:selected:focus,
+treeview.sidebar.view:selected:focus {
+  background-color: @sidebar_selected_focus_color;
+}
+
+placessidebar list > row:disabled,
+stacksidebar list > row:disabled,
+.sidebar list > row:disabled,
+.navigation-sidebar > row:disabled {
+  color: @disabled_fg_color;
+}
+
+placessidebar list > separator,
+stacksidebar list > separator,
+.sidebar list > separator {
+  min-height: 0;
+  margin: 0;
+  background: none;
+}
+
+.navigation-sidebar > separator {
+  min-height: 0;
+  margin: 3px 0;
+  background: none;
+}
+
+.sidebar label.heading,
+.navigation-sidebar label.heading,
+.navigation-sidebar > header {
+  color: @sidebar_heading_color;
+  font-weight: bold;
 }
 
 /* Icon view */
 
 iconview:selected,
 iconview:selected:focus,
-iconview text:selected,
-iconview text selection,
-iconview text:selected:focus,
-iconview text selection:focus {
-  border-width: 1px;
-  border-style: solid;
-  border-color: @theme_selected_bg_color;
+iconview:selected:backdrop {
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px @selection_edge_color;
   color: @theme_selected_fg_color;
   background-color: @theme_selected_bg_color;
-}
-
-iconview:selected:backdrop,
-iconview selection:backdrop,
-iconview text:selected:backdrop,
-iconview text selection:backdrop {
-  color: @theme_unfocused_selected_fg_color;
-  background-color: @theme_unfocused_selected_bg_color;
 }
 
 /* Rubberband and flowbox */
@@ -262,6 +410,8 @@ flowbox flowboxchild {
 
 flowbox flowboxchild:selected {
   outline-offset: -2px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px @selection_edge_color;
   color: @theme_selected_fg_color;
   background-color: @theme_selected_bg_color;
 }

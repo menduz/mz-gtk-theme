@@ -3,11 +3,22 @@
  *********/
 
 menubar {
-  padding: 2px;
+  padding: 1px 0 1px 8px;
 }
 
-menubar item label {
-  margin: 0.4em;
+menubar > item {
+  padding: 6px 8px;
+  border-radius: 0;
+}
+
+menubar > item:selected {
+  color: @menu_selected_fg_color;
+  background-color: @menu_selected_bg_color;
+  box-shadow: none;
+}
+
+menubar > item:disabled {
+  color: @menu_disabled_color;
 }
 
 /***********
@@ -32,27 +43,25 @@ popover.menu,
   background-color: transparent;
 }
 
-/* Raised frame, with the same edges as the GTK3 `menu` node.
-
-   The padding is 1px, the width of the inset 3D edge. A larger value puts a
-   line of face color between the edge and the item, and the selection bar then
-   floats in the menu. GTK4 gives `contents` a margin of its own. Remove it, or
-   the menu gets one more line on the four sides. */
+/* The frame of the GTK3 `menu` node. GTK4 gives `contents` a margin of its
+   own. Remove it, or the menu gets one more line on the four sides. */
 
 popover > contents,
 .csd popover > contents {
   margin: 0;
   padding: 1px;
   border-radius: 0;
-  border-top: 1px solid @bg_color;
-  border-left: 1px solid @bg_color;
-  border-bottom: 1px solid @borders;
-  border-right: 1px solid @borders;
+  border: 1px solid @borders;
   box-shadow:
-    inset 1px 1px @light_shadow,
-    inset -1px -1px @dark_shadow;
-  background-color: @bg_color;
+    inset -1px -1px @menu_far_color,
+    inset 1px 1px @light_shadow;
+  background-color: @menu_ground_color;
   color: @fg_color;
+}
+
+popover.menu > contents,
+.csd popover.menu > contents {
+  padding: 5px 1px;
 }
 
 popover > arrow,
@@ -60,7 +69,7 @@ popover > arrow,
   border: 1px solid @borders;
   border-radius: 0;
   box-shadow: none;
-  background-color: @bg_color;
+  background-color: @menu_ground_color;
 }
 
 /* A long menu scrolls. Keep the scroller transparent to show the frame. */
@@ -82,16 +91,13 @@ popover.menu > contents > scrolledwindow > viewport > stack > box {
  * Menu items *
  **************/
 
-/* A GTK4 menu item is a `modelbutton` node, not a `menuitem` node. */
-
-/* The item has no side margin, and the side padding is small. Windows draws
-   the selection bar on the full width of the menu. The 2px padding of
-   `contents` keeps the 3D edges visible. */
+/* A GTK4 menu item is a `modelbutton` node, not a `menuitem` node. The
+   selection bar goes from one inner line of the frame to the other. */
 
 popover.menu modelbutton {
   min-height: 0;
   min-width: 0;
-  padding: 4px 6px;
+  padding: 4px 13px 4px 2px;
   border-radius: 0;
   background-color: transparent;
   color: @fg_color;
@@ -99,17 +105,27 @@ popover.menu modelbutton {
 
 popover.menu modelbutton:hover,
 popover.menu modelbutton:selected {
-  background-color: @theme_selected_bg_color;
-  color: @theme_selected_fg_color;
+  background-color: @menu_selected_bg_color;
+  color: @menu_selected_fg_color;
 }
 
 popover.menu modelbutton:disabled {
-  color: @disabled_fg_color;
-  text-shadow: 1px 1px @light_shadow;
+  color: @menu_disabled_color;
+  text-shadow: none;
+}
+
+popover.menu modelbutton check,
+popover.menu modelbutton radio {
+  margin: -2px 3px -2px 0;
 }
 
 popover.menu accelerator {
-  color: alpha(currentColor, 0.55);
+  margin-left: 28px;
+  color: inherit;
+}
+
+popover.menu modelbutton:disabled accelerator {
+  color: @menu_disabled_color;
 }
 
 popover.menu label.title {
@@ -117,40 +133,77 @@ popover.menu label.title {
   padding: 4px 0;
 }
 
-/* GTK4 dims arrows to 30%, which hides them on the dark background. */
+/* GTK4 dims arrows to 30%. The triangle has the color of the label. */
 
 popover.menu modelbutton arrow,
 popover.menu modelbutton arrow:hover {
   opacity: 1;
   background: none;
-  min-width: 17px;
-  min-height: 17px;
-  -gtk-icon-size: 17px;
+  min-width: 12px;
+  min-height: 12px;
+  -gtk-icon-size: 12px;
 }
-
-/* The side padding of the item holds the arrow away from the edge, as it holds
-   the accelerator. */
 
 popover.menu modelbutton arrow.right {
   margin-left: 10px;
-  margin-right: 0;
-  -gtk-icon-source: url("../gtk-3.0/assets/arrow_right.png");
+  margin-right: -4px;
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_menu_arrow_right.png");
+}
+
+popover.menu modelbutton:hover arrow.right,
+popover.menu modelbutton:selected arrow.right {
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_menu_arrow_right_hover.png");
+}
+
+popover.menu modelbutton:disabled arrow.right {
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_menu_arrow_right_ins.png");
 }
 
 popover.menu modelbutton arrow.left {
   margin-left: 0;
   margin-right: 10px;
-  -gtk-icon-source: url("../gtk-3.0/assets/arrow_left.png");
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_menu_arrow_left.png");
 }
 
-/* The line goes from one 3D edge of the menu to the other, as in Windows */
+popover.menu modelbutton:hover arrow.left,
+popover.menu modelbutton:selected arrow.left {
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_menu_arrow_left_hover.png");
+}
+
+popover.menu modelbutton:disabled arrow.left {
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_menu_arrow_left_ins.png");
+}
+
+/* The groove goes from one inner line of the frame to the other. */
 
 popover.background separator,
 popover.menu separator {
-  border-left-width: 0px;
-  border-right-width: 0px;
-  margin-right: 0;
-  margin-left: 0;
-  margin-top: 0px;
-  margin-bottom: 1px;
+  margin: 4px 0 5px;
+}
+
+/* The list of a drop down is a menu. */
+
+dropdown > popover > contents > box > scrolledwindow,
+dropdown > popover > contents > box > scrolledwindow:focus-within,
+dropdown > popover listview.view,
+dropdown > popover listview.view:focus {
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+
+/* The row holds the check mark of the choice: an icon of 16px. */
+
+dropdown > popover listview > row {
+  padding: 2px 13px 2px 6px;
+  color: @fg_color;
+  background-color: transparent;
+}
+
+dropdown > popover listview > row:hover,
+dropdown > popover listview > row:selected {
+  color: @menu_selected_fg_color;
+  background-color: @menu_selected_bg_color;
 }

@@ -9,12 +9,13 @@
   stdenv,
   callPackage,
   imagemagick,
+  python3,
 }:
 let
   mkIcons = callPackage ./icons.nix { };
 in
 {
-  name ? "win-classic-theme",
+  name ? "mz-gtk-theme",
 
   # System colors of Windows. A color that is not here takes the value of the
   # default scheme below ("Dusk Red").
@@ -177,6 +178,192 @@ let
   barselectedfg = cfg.barselectedfg or barfg;
   baremptyfg = cfg.baremptyfg or disabledfg;
 
+  # The colors of the BeOS controls, as the Olo desktop calculates them
+  # (crates/theme of https://github.com/benmyles/olo). `tint` above 1 goes
+  # to black, below 1 to white. A dark scheme darkens more with `shade`.
+  isDark = sum bgRgb < 384;
+  round = x: builtins.floor (x + 0.5);
+  mixRgb =
+    a: b: t:
+    lib.zipListsWith (x: y: lib.max 0 (lib.min 255 (round (x + (y - x) * t)))) a b;
+  tint =
+    rgb: t:
+    if t >= 1 then
+      mixRgb rgb [ 0 0 0 ] (lib.min (t - 1.0) 1.0)
+    else
+      mixRgb rgb [ 255 255 255 ] (1.0 - t);
+  shade = rgb: t: tint rgb (if isDark && t > 1 then 1 + (t - 1) * 1.9 else t);
+
+  fgRgb = toRgb cfg.fgcolor;
+  baseRgb = toRgb cfg.basecolor;
+  highlightRgb = toRgb highlight;
+  selectedRgb = toRgb cfg.selectedbg;
+  # The color of the controls: the filled part of a slider.
+  accentRgb = toRgb (cfg.accent or cfg.selectedbg);
+  # A button is lighter than the window: #f5f5f5 on #d8d8d8 in BeOS.
+  faceRgb =
+    if cfg ? buttonface then
+      toRgb cfg.buttonface
+    else
+      mixRgb bgRgb highlightRgb (if isDark then 0.32 else 0.74);
+  pressedTopRgb = if isDark then baseRgb else shade faceRgb 1.24;
+  # The rim of a radio button: lighter than the window in a dark scheme.
+  radioRimRgb = if isDark then mixRgb bgRgb fgRgb 0.42 else shade bgRgb 1.55;
+  # The fill of a progress bar: the `status_bar` color of Olo in a BeOS
+  # scheme, else the selection.
+  statusbarRgb = toRgb (cfg.statusbar or cfg.selectedbg);
+  trackRgb = mixRgb bgRgb [ 0 0 0 ] 0.35;
+  rimRgb = mixRgb bgRgb fgRgb 0.42;
+  sidebarRgb = shade bgRgb 1.04;
+  # The menus. The menu bar has the color of the menu of Olo, and a menu is a
+  # step lighter: to white in a light scheme, to the text in a dark one.
+  menuRgb = toRgb (cfg.menubg or cfg.bgcolor);
+  menuGroundRgb = if isDark then mixRgb menuRgb fgRgb 0.06 else mixRgb menuRgb [ 255 255 255 ] 0.35;
+  menuselectedbg = cfg.menuselectedbg or cfg.selectedbg;
+  menuselectedtext = cfg.menuselectedtext or cfg.selectedtext;
+
+  beos = lib.mapAttrs (_: toColor) {
+    buttontop = tint faceRgb 0.85;
+    buttonbottom = shade faceRgb 1.06;
+    buttonhovertop = tint faceRgb 0.7;
+    buttonhoverbottom = shade faceRgb 1.02;
+    buttonpressedtop = pressedTopRgb;
+    buttonpressedbottom = if isDark then mixRgb baseRgb faceRgb 0.25 else shade faceRgb 1.14;
+    buttonbevel = shade faceRgb 1.2;
+    buttonpressedshadow = if isDark then mixRgb pressedTopRgb [ 0 0 0 ] 0.7 else shade faceRgb 1.38;
+    buttonpressedlight = if isDark then mixRgb faceRgb fgRgb 0.22 else highlightRgb;
+    buttonborder = shade bgRgb 1.6;
+    buttondisabledborder = shade bgRgb 1.3;
+    defaultring = shade bgRgb 1.06;
+    defaultringshadow = if isDark then mixRgb bgRgb fgRgb 0.42 else shade bgRgb 1.3;
+    wellouter = tint bgRgb 1.147;
+    # BeOS R5 draws the outer bottom and right edge of a well in the light
+    # color. Olo's darker gray beside the gray inner edge looks like a soft
+    # double edge.
+    wellouterfar = highlightRgb;
+    wellinner = tint bgRgb 1.55;
+    wellinnerfar = tint bgRgb 1.06;
+    # The frame of an inactive window is lighter.
+    inactiveborder = mixRgb (toRgb cfg.border) bgRgb 0.25;
+    inactiveshadow = mixRgb (toRgb shadow) bgRgb 0.25;
+    # The drop down field.
+    fieldtop = tint bgRgb 0.82;
+    fieldbottom = shade bgRgb 1.05;
+    fieldborder = shade bgRgb 1.55;
+    fieldbevel = shade bgRgb 1.2;
+    # The notebook: the selected tab and the page, then the tabs behind it.
+    tablight = mixRgb bgRgb [ 255 255 255 ] (if isDark then 0.17 else 0.6);
+    tabshadow = mixRgb bgRgb [ 0 0 0 ] (if isDark then 0.25 else 0.1);
+    tabbehind = mixRgb bgRgb [ 0 0 0 ] (if isDark then 0.34 else 0.04);
+    tabbehindlight = mixRgb bgRgb [ 255 255 255 ] (if isDark then 0.12 else 0.8);
+    tabbehindshadow = mixRgb bgRgb [ 0 0 0 ] (if isDark then 0.3 else 0.13);
+    tabbehindborder = mixRgb (toRgb cfg.border) bgRgb (if isDark then 0.25 else 0.4);
+    tabbehindtext = mixRgb fgRgb bgRgb 0.15;
+    # The radio button: the ring, the face and the dot. A disabled radio
+    # button of a light scheme has each color half way to the window. A
+    # disabled one of a dark scheme has the face of the window, and the
+    # rim and the dot of the disabled text.
+    radioshadow = shade bgRgb 1.25;
+    radiorim = radioRimRgb;
+    radiopressed = shade baseRgb 1.12;
+    radiodot = toRgb cfg.basefg;
+    radiodotshine = map (v: lib.min 255 (builtins.floor (v * 1.4))) (toRgb cfg.basefg);
+    radioshinedisabled = mixRgb bgRgb highlightRgb 0.5;
+    radioshadowdisabled = mixRgb bgRgb (shade bgRgb 1.25) 0.5;
+    radiorimdisabled = if isDark then toRgb disabledfg else mixRgb bgRgb radioRimRgb 0.5;
+    radiofacedisabled = if isDark then bgRgb else mixRgb bgRgb baseRgb 0.5;
+    radiodotdisabled = if isDark then toRgb disabledfg else mixRgb bgRgb (toRgb cfg.basefg) 0.5;
+    # The progress bar and the level bar (BStatusBar). A light scheme has the
+    # well of a text field. A dark scheme has a light rim, a ground darker
+    # than the window and a shade on the inner top and left.
+    progressouter = if isDark then rimRgb else tint bgRgb 1.147;
+    progressouterfar = if isDark then rimRgb else highlightRgb;
+    progressinner = if isDark then mixRgb trackRgb [ 0 0 0 ] 0.45 else tint bgRgb 1.55;
+    progressinnerfar = if isDark then trackRgb else tint bgRgb 1.06;
+    progressground = if isDark then trackRgb else baseRgb;
+    # The fill goes to 0.8 of its color at the bottom, with the gloss of Olo
+    # (white at 70/255, 40/255 in a dark scheme) on its top line.
+    progressfill = statusbarRgb;
+    progressfilllower = map (ch: round (ch * 0.8)) statusbarRgb;
+    progressgloss = mixRgb statusbarRgb [ 255 255 255 ] ((if isDark then 40 else 70) / 255.0);
+    progresstext = toRgb (cfg.statusbartext or cfg.selectedtext);
+    # The check box: the well of Olo's `check_well`, and the marks.
+    checkouter = shade bgRgb 1.18;
+    checkouterfar = highlightRgb;
+    checkinner = if isDark then mixRgb bgRgb fgRgb 0.42 else shade bgRgb 1.6;
+    checkinnerfar = if isDark then mixRgb bgRgb fgRgb 0.42 else shade bgRgb 1.08;
+    checkpressed = shade baseRgb 1.12;
+    checkmark = toRgb cfg.basefg;
+    checkdisabled = mixRgb fgRgb bgRgb (if isDark then 0.6 else 0.5);
+    checkmenuhover = toRgb menuselectedtext;
+    # The slider: the sunken bar, its filled part and the block thumb. A
+    # slider that is not sensitive is all at half opacity on the window.
+    sliderbar = shade bgRgb 1.08;
+    sliderwell = shade bgRgb 1.45;
+    sliderfilltop = accentRgb;
+    sliderfillbottom = map (ch: round (ch * 0.85)) accentRgb;
+    sliderface = faceRgb;
+    sliderborder = shade bgRgb 1.6;
+    sliderbardisabled = mixRgb (shade bgRgb 1.08) bgRgb 0.5;
+    sliderwelldisabled = mixRgb (shade bgRgb 1.45) bgRgb 0.5;
+    sliderlightdisabled = mixRgb highlightRgb bgRgb 0.5;
+    sliderfilldisabled = mixRgb (shade bgRgb 1.25) bgRgb 0.5;
+    # The frames: the dark line of the etched frame of a group box, and the
+    # dark edge of a raised frame. The light line is `highlight`.
+    etchdark = shade bgRgb 1.22;
+    raisedshadow = tint bgRgb 1.3;
+    # The sidebar: the window a shade darker, with a line on the edge to the
+    # content. A selected row, and a row below the pointer, go to the text
+    # color. A selected row in a list without the keyboard goes less far.
+    sidebarbg = sidebarRgb;
+    sidebaredge = shade bgRgb 1.25;
+    sidebarhover = mixRgb sidebarRgb fgRgb 0.045;
+    sidebarselected = mixRgb sidebarRgb fgRgb (if isDark then 0.087 else 0.08);
+    sidebarselectedfocus = mixRgb sidebarRgb fgRgb (if isDark then 0.174 else 0.125);
+    sidebarheading = mixRgb fgRgb bgRgb (if isDark then 0.37 else 0.42);
+    # Grid views: the column heading (`column_heading` of Olo), the grid
+    # line between rows (wrap_table.rs), the selected row of a view in an
+    # inactive window (a light scheme goes about 6 units of lightness to the
+    # selection, a dark one half way), the edge of the plate of a selected
+    # icon (`selection_edge`), and the tree latch.
+    headingtop = tint bgRgb 0.8;
+    headingbottom = shade bgRgb 1.04;
+    headingrule = shade bgRgb 1.45;
+    headingdivider = shade bgRgb 1.3;
+    headingpressed = shade bgRgb 1.1;
+    gridline = shade baseRgb 1.12;
+    selectionunfocused = mixRgb baseRgb selectedRgb (if isDark then 0.5 else 0.12);
+    selectionedge = mixRgb selectedRgb (
+      if isDark then
+        [
+          255
+          255
+          255
+        ]
+      else
+        [
+          0
+          0
+          0
+        ]
+    ) 0.25;
+    latch = toRgb cfg.basefg;
+    latchselected = toRgb cfg.selectedtext;
+    # The menus: the menu bar with its dark foot, the ground of a menu, the
+    # far edge of its frame, the dark line of a separator, and the text of
+    # an item that is not sensitive.
+    menubar = menuRgb;
+    menubarshadow = tint menuRgb 1.4;
+    menuground = menuGroundRgb;
+    menufar = if isDark then mixRgb menuGroundRgb highlightRgb 0.8 else tint menuGroundRgb 1.12;
+    menugroove = shade menuGroundRgb 1.16;
+    menudisabled = mixRgb fgRgb menuGroundRgb 0.5;
+    menuselectedbg = toRgb menuselectedbg;
+    menuselectedtext = toRgb menuselectedtext;
+  };
+  # The color of the keyboard focus.
+  focuscolor = cfg.focuscolor or cfg.selectedbg;
+
   buttons = {
     minimize = true;
     maximize = true;
@@ -223,11 +410,13 @@ let
       barfg
       barselectedfg
       baremptyfg
+      focuscolor
       ;
     themename = name;
     decorationlayout = decorationLayout;
     xfwmbuttons = xfwmButtons;
-  };
+  }
+  // beos;
 
   substFlags = lib.concatStringsSep " " (
     lib.mapAttrsToList (token: value: "--subst-var-by ${token} '${value}'") tokens
@@ -268,7 +457,14 @@ let
   '';
 
   schemeColors = cfg // {
-    inherit highlight shadow disabledfg;
+    inherit
+      highlight
+      shadow
+      disabledfg
+      menuselectedbg
+      menuselectedtext
+      ;
+    inherit (beos) menuground menudisabled;
   };
 
   aurorae = import ./aurorae.nix {
@@ -303,7 +499,7 @@ stdenv.mkDerivation {
   # into the source. Thus a new screenshot, a new line in the README or a
   # change to the icons does not build the theme again.
   src = builtins.path {
-    name = "win-classic-theme";
+    name = "mz-gtk-theme";
     path = ./.;
     filter =
       path: type:
@@ -317,17 +513,22 @@ stdenv.mkDerivation {
         "images"
         "index.theme"
         "LICENSE"
+        "LICENSE.olo"
+        "beos.py"
         "rofi"
         "xfwm4"
       ];
   };
 
-  nativeBuildInputs = [ imagemagick ];
+  nativeBuildInputs = [
+    imagemagick
+    python3
+  ];
 
   postPatch = ''
     find . -xtype l -delete
     for file in gtk-2.0/gtkrc gtk-3.0/gtk.css gtk-3.0/settings.ini gtk-4.0/settings.ini \
-                index.theme xfwm4/themerc xfwm4/*.xpm rofi/win-classic.rasi; do
+                index.theme xfwm4/themerc xfwm4/*.xpm rofi/mz.rasi; do
       substituteInPlace "$file" ${substFlags}
     done
   '';
@@ -450,11 +651,29 @@ stdenv.mkDerivation {
     magick -background none -page +0+0 assets/side_canvas.png -page +0+0 assets/side_gradient.png \
       -layers flatten assets/menu_side.png
 
+    # The BeOS controls: python3 draws them from the colors.
+    python3 ../beos.py ${
+      builtins.toFile "beos-colors.json" (
+        builtins.toJSON (
+          beos
+          // {
+            inherit (cfg)
+              bgcolor
+              fgcolor
+              basecolor
+              border
+              ;
+            inherit highlight disabledfg;
+          }
+        )
+      )
+    } assets
+
     cd assets
     gtk3=../../gtk-3.0/assets
     mkdir -p "$gtk3" ../../gtk-2.0/assets
     cp tab*.png menu_side.png scrollbar_trough.png radio*.png c_box*.png arrow*.png \
-       caret*.png switch*.png scroll_*_button.png warning.png "$gtk3"/
+       caret*.png switch*.png scroll_*_button.png warning.png beos_*.png "$gtk3"/
     cp menubar.png "$gtk3"/toolbar.png
     cp close_normal.png close_normal_small.png close_pressed.png close_pressed_small.png \
        maximize_normal.png maximize_pressed.png minimize_normal.png minimize_pressed.png \
@@ -474,7 +693,7 @@ stdenv.mkDerivation {
 
     theme=$out/share/themes/${name}
     mkdir -p "$theme"/wine
-    cp -r gtk-2.0 gtk-3.0 gtk-4.0 xfwm4 rofi index.theme LICENSE "$theme"/
+    cp -r gtk-2.0 gtk-3.0 gtk-4.0 xfwm4 rofi index.theme LICENSE LICENSE.olo "$theme"/
     ${lib.optionalString (extraGtk3Css != "") ''
       cat ${builtins.toFile "extra-gtk3.css" extraGtk3Css} >>"$theme"/gtk-3.0/gtk.css
     ''}
@@ -540,7 +759,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Nostalgic windows theme for NixOS.";
-    homepage = "https://github.com/menduz/win-classic-theme";
+    homepage = "https://github.com/menduz/mz-gtk-theme";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
     maintainers = [ "github@menduz.com" ];

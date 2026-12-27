@@ -3,16 +3,20 @@
 entry {
   padding: 3px;
   border: 1px solid;
-  border-color: @dark_shadow;
-  border-bottom: 1px solid @light_shadow;
-  border-right: 1px solid @light_shadow;
+  border-color: @well_outer_color @well_outer_far_color @well_outer_far_color
+    @well_outer_color;
   border-radius: 0px;
   box-shadow:
-    1px 1px @borders inset,
-    -1px -1px @theme_bg_color inset;
+    inset 1px 1px @well_inner_color,
+    inset -1px -1px @well_inner_far_color;
   color: @text_color;
   caret-color: @text_color;
   background-color: @theme_base_color;
+}
+
+/* The keyboard focus makes the inner line blue all round. */
+entry:focus {
+  box-shadow: inset 0 0 0 1px @focus_color;
 }
 
 entry:selected,
@@ -43,20 +47,7 @@ entry > image.right {
 /* Combo box entry */
 
 combobox entry {
-  margin-top: 1px;
-  margin-bottom: 1px;
-  box-shadow: none;
-  background-color: transparent;
-  border: none;
-}
-
-combobox entry:disabled {
-  text-shadow: 1px 1px @light_shadow;
-  margin-top: 1px;
-  margin-bottom: 1px;
-  box-shadow: none;
-  background-color: transparent;
-  border: none;
+  margin: 0;
 }
 
 /* Spin button entry */

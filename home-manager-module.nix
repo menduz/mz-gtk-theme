@@ -1,4 +1,4 @@
-# The user part of win-classic-theme. It writes the GTK files of the user, the
+# The user part of mz-gtk-theme. It writes the GTK files of the user, the
 # cursor and the GSettings keys that a running session reads. The system part
 # is in nixos-module.nix.
 {
@@ -8,7 +8,7 @@
   ...
 }:
 let
-  cfg = config.programs.win-classic-theme;
+  cfg = config.programs.mz-gtk-theme;
 
   # GTK2, GTK3 and GTK4 select the theme of a scheme by its name. toggle-theme
   # of a session changes the name in GSettings.
@@ -26,7 +26,7 @@ in
 {
   imports = [ ./options.nix ];
 
-  options.programs.win-classic-theme = {
+  options.programs.mz-gtk-theme = {
     installPackages = lib.mkOption {
       type = lib.types.bool;
       default = true;

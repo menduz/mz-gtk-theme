@@ -1,20 +1,30 @@
 /* Frames and borders, frame and border hacks */
 
-/* General frames */
+/* General frames: the etched line of BeOS, with the bold label in its gap */
 
 frame {
   padding-left: 7px;
 }
 
+frame > label:not(:last-child) {
+  padding: 0 3px;
+  font-weight: bold;
+}
+
 frame > border {
-  padding: 1px;
+  padding: 2px;
   margin-left: -7px;
-  border: 1px solid @dark_shadow;
-  border-bottom: 1px solid @light_shadow;
-  border-right: 1px solid @light_shadow;
+  border: none;
+  border-radius: 0;
   box-shadow:
-    1px 1px @light_shadow inset,
-    -1px -1px @dark_shadow inset;
+    inset 2px 2px @light_shadow,
+    inset -2px -2px @etch_dark_color,
+    inset 1px 1px @etch_dark_color,
+    inset -1px -1px @light_shadow;
+}
+
+frame.flat > border {
+  box-shadow: none;
 }
 
 /* Status bar border */
@@ -25,39 +35,35 @@ statusbar frame > border {
   border: none;
 }
 
-/* Styled frames */
+/* Styled frames: inset is the sunken well, outset the raised edge, groove the
+   etched line and ridge the etched line turned over. */
 
 frame.border-inset > border {
-  border-width: 1px;
-  border-style: solid;
-  border-color: @dark_shadow;
-  box-shadow: 1px 1px @borders inset;
-  border-radius: 0;
+  box-shadow:
+    inset 2px 2px @well_inner_color,
+    inset -2px -2px @well_inner_far_color,
+    inset 1px 1px @well_outer_color,
+    inset -1px -1px @well_outer_far_color;
 }
 
 frame.border-outset > border {
-  border-width: 1px;
-  border-style: solid;
-  border-color: @dark_shadow;
-  border-bottom: 1px solid @borders;
-  border-right: 1px solid @borders;
-  box-shadow: -1px -1px @dark_shadow inset;
-  border-radius: 0;
+  box-shadow:
+    inset 1px 1px @light_shadow,
+    inset -1px -1px @raised_shadow_color;
 }
 
-frame.border-groove > border {
-  border-width: 1px;
-  border-style: solid;
-  border-color: @dark_shadow;
-  box-shadow: none;
-  border-radius: 0;
+/* gtk3-widget-factory gives groove and ridge a border of 2px. */
+frame.border-groove > border,
+frame.border-ridge > border {
+  border-color: transparent;
 }
 
 frame.border-ridge > border {
-  border-width: 1px;
-  border-style: solid;
-  border-color: @dark_shadow;
-  border-radius: 0;
+  box-shadow:
+    inset 2px 2px @etch_dark_color,
+    inset -2px -2px @light_shadow,
+    inset 1px 1px @light_shadow,
+    inset -1px -1px @etch_dark_color;
 }
 
 /* Terminal Emulator Frames */
@@ -93,7 +99,7 @@ scrolledwindow.frame {
   background-color: @theme_base_color;
 }
 
-/* Hack for scrolled windows and sidebars to always have borders:
+/* Hack for scrolled windows to always have borders:
    Specify border for scrolled window widget directly since the scrolled window does not always
    have a frame. This forces most scrolled windows have a border. Do not reference the scrolled
    window widget directly, use references through parent widgets otherwise Libre-Office will also
@@ -106,20 +112,18 @@ notebook > * > scrolledwindow,
 paned > * > notebook > stack > * > scrolledwindow,
 viewport > grid > scrolledwindow,
 paned > * > scrolledwindow,
-paned > stack > grid > scrolledwindow,
-.sidebar {
-  padding: 1px;
-  border-color: @borders;
-  border: 1px solid @dark_shadow;
-  border-bottom: 1px solid @light_shadow;
-  border-right: 1px solid @light_shadow;
+paned > stack > grid > scrolledwindow {
+  padding: 2px;
+  border: none;
   border-radius: 0px;
   box-shadow:
-    1px 1px @borders inset,
-    -1px -1px @theme_bg_color inset;
+    inset 2px 2px @well_inner_color,
+    inset -2px -2px @well_inner_far_color,
+    inset 1px 1px @well_outer_color,
+    inset -1px -1px @well_outer_far_color;
 }
 
-/* Remove border from sidebar scrolledwindow, sidebar already has a border. */
+/* A sidebar has no well: gtk-general.css gives it a line on its edge. */
 
 .sidebar scrolledwindow {
   padding: 0;

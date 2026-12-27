@@ -2,86 +2,127 @@
 # Check boxes
 ########################################################################
 
+# The BeOS check box. ACTIVE is the pressed box.
 style "check_box"
 {
-
-
-### Check box ###
-
-	engine "pixmap" 
+	engine "pixmap"
 	{
-		image 
+		image
 		{
 			function = CHECK
-			shadow = OUT
 			state = NORMAL
-			overlay_file = "assets/c_box.png"
+			shadow = OUT
+			overlay_file = "assets/beos_check.png"
 			overlay_stretch = FALSE
 		}
-
-		image 
+		image
 		{
 			function = CHECK
-			shadow = IN
 			state = NORMAL
-			overlay_file = "assets/c_box_checked.png"
-			overlay_stretch = FALSE
-		}
-		image 
-		{
-			function = CHECK
-			shadow = OUT
-			state = PRELIGHT
-			overlay_file = "assets/c_box.png"
-			overlay_stretch = FALSE
-		}
-
-		image 
-		{
-			function = CHECK
 			shadow = IN
+			overlay_file = "assets/beos_check_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
 			state = PRELIGHT
-			overlay_file = "assets/c_box_checked.png"
-			overlay_stretch = FALSE
-		}
-		image 
-		{
-			function = CHECK
 			shadow = OUT
-			state = ACTIVE
-			overlay_file = "assets/c_box.png"
+			overlay_file = "assets/beos_check.png"
 			overlay_stretch = FALSE
 		}
-
-		image 
+		image
 		{
 			function = CHECK
+			state = PRELIGHT
 			shadow = IN
-			state = ACTIVE
-			overlay_file = "assets/c_box_checked.png"
+			overlay_file = "assets/beos_check_checked.png"
 			overlay_stretch = FALSE
 		}
-		image 
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			shadow = OUT
+			overlay_file = "assets/beos_check.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			shadow = IN
+			overlay_file = "assets/beos_check_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			shadow = OUT
+			overlay_file = "assets/beos_check_pressed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			shadow = IN
+			overlay_file = "assets/beos_check_pressed_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
 		{
 			function = CHECK
 			state = INSENSITIVE
 			shadow = OUT
-			overlay_file = "assets/c_box_ins.png"
+			overlay_file = "assets/beos_check_ins.png"
 			overlay_stretch = FALSE
 		}
-
-		image 
+		image
 		{
 			function = CHECK
-			shadow = IN
 			state = INSENSITIVE
-			overlay_file = "assets/c_box_ins_checked.png"
+			shadow = IN
+			overlay_file = "assets/beos_check_ins_checked.png"
 			overlay_stretch = FALSE
 		}
-
-
-
-		image 
+		image
+		{
+			function = CHECK
+			state = NORMAL
+			overlay_file = "assets/beos_check_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = PRELIGHT
+			overlay_file = "assets/beos_check_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			overlay_file = "assets/beos_check_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			overlay_file = "assets/beos_check_pressed_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = INSENSITIVE
+			overlay_file = "assets/beos_check_ins_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
 		{
 			function = OPTION
 			shadow = OUT
@@ -89,57 +130,292 @@ style "check_box"
 			overlay_stretch = FALSE
 		}
 
-		image 
+		image
 		{
 			function = OPTION
 			shadow = IN
 			overlay_file = "assets/c_box_checked.png"
 			overlay_stretch = FALSE
 		}
+	}
+}
 
-	image {
-			function        = CHECK
-			state           = NORMAL
-
-			overlay_file    = "assets/c_box_mixed.png"
+# A check box in a tree view is never pressed.
+style "check_box_view"
+{
+	engine "pixmap"
+	{
+		image
+		{
+			function = CHECK
+			state = NORMAL
+			shadow = OUT
+			overlay_file = "assets/beos_check.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = NORMAL
+			shadow = IN
+			overlay_file = "assets/beos_check_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = PRELIGHT
+			shadow = OUT
+			overlay_file = "assets/beos_check.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = PRELIGHT
+			shadow = IN
+			overlay_file = "assets/beos_check_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			shadow = OUT
+			overlay_file = "assets/beos_check.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			shadow = IN
+			overlay_file = "assets/beos_check_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			shadow = OUT
+			overlay_file = "assets/beos_check.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			shadow = IN
+			overlay_file = "assets/beos_check_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = INSENSITIVE
+			shadow = OUT
+			overlay_file = "assets/beos_check_ins.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = INSENSITIVE
+			shadow = IN
+			overlay_file = "assets/beos_check_ins_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = NORMAL
+			overlay_file = "assets/beos_check_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = PRELIGHT
+			overlay_file = "assets/beos_check_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			overlay_file = "assets/beos_check_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			overlay_file = "assets/beos_check_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = INSENSITIVE
+			overlay_file = "assets/beos_check_ins_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = OPTION
+			shadow = OUT
+			overlay_file = "assets/c_box.png"
 			overlay_stretch = FALSE
 		}
 
-		image {
-			function        = CHECK
-			state           = PRELIGHT
+		image
+		{
+			function = OPTION
+			shadow = IN
+			overlay_file = "assets/c_box_checked.png"
+			overlay_stretch = FALSE
+		}
+	}
+}
 
-			overlay_file    = "assets/c_box_mixed.png"
+# A check menu item shows the mark alone.
+style "check_menu"
+{
+	engine "pixmap"
+	{
+		image
+		{
+			function = CHECK
+			state = NORMAL
+			shadow = OUT
+			overlay_file = "assets/beos_menu_none.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = NORMAL
+			shadow = IN
+			overlay_file = "assets/beos_menu_checked.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = NORMAL
+			overlay_file = "assets/beos_menu_mixed.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = PRELIGHT
+			shadow = OUT
+			overlay_file = "assets/beos_menu_none.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = PRELIGHT
+			shadow = IN
+			overlay_file = "assets/beos_menu_checked_hover.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = PRELIGHT
+			overlay_file = "assets/beos_menu_mixed_hover.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			shadow = OUT
+			overlay_file = "assets/beos_menu_none.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			shadow = IN
+			overlay_file = "assets/beos_menu_checked_hover.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = SELECTED
+			overlay_file = "assets/beos_menu_mixed_hover.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			shadow = OUT
+			overlay_file = "assets/beos_menu_none.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			shadow = IN
+			overlay_file = "assets/beos_menu_checked_hover.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = ACTIVE
+			overlay_file = "assets/beos_menu_mixed_hover.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = INSENSITIVE
+			shadow = OUT
+			overlay_file = "assets/beos_menu_none.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = INSENSITIVE
+			shadow = IN
+			overlay_file = "assets/beos_menu_checked_ins.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = CHECK
+			state = INSENSITIVE
+			overlay_file = "assets/beos_menu_mixed_ins.png"
+			overlay_stretch = FALSE
+		}
+		image
+		{
+			function = OPTION
+			shadow = OUT
+			overlay_file = "assets/c_box.png"
 			overlay_stretch = FALSE
 		}
 
-		image {
-			function        = CHECK
-			state           = ACTIVE
-
-			overlay_file    = "assets/c_box_mixed.png"
+		image
+		{
+			function = OPTION
+			shadow = IN
+			overlay_file = "assets/c_box_checked.png"
 			overlay_stretch = FALSE
 		}
-
-		image {
-			function        = CHECK
-			state           = SELECTED
-
-			overlay_file    = "assets/c_box_mixed.png"
-			overlay_stretch = FALSE
-		}
-
-		image {
-			function        = CHECK
-			state           = INSENSITIVE
-
-			overlay_file    = "assets/c_box_ins_mixed.png"
-			overlay_stretch = FALSE
-		}
-
 	}
 }
 
 class "GtkCheckButton*" style "check_box"
-class "GtkCheckMenuItem*" style "check_box"
-class "GtkTreeView*" style "check_box"
+class "GtkCheckMenuItem*" style "check_menu"
+class "GtkTreeView*" style "check_box_view"

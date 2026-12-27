@@ -1,0 +1,86 @@
+########################################################################
+# Frame
+########################################################################
+
+# A frame is etched as a group box of BeOS: ETCHED_IN is the etched line,
+# ETCHED_OUT the etched line turned over, OUT the raised edge. IN stays with
+# the default drawing: the frames of the status bar and of the combo box are
+# IN.
+
+style "frame"
+{
+	engine "pixmap"
+	{
+		image
+		{
+			function = SHADOW
+			detail = "frame"
+			shadow = ETCHED_IN
+			file = "assets/beos_frame_etched_in.png"
+			border = {2, 2, 2, 2}
+			stretch = TRUE
+		}
+		image
+		{
+			function = SHADOW_GAP
+			detail = "frame"
+			shadow = ETCHED_IN
+			file = "assets/beos_frame_etched_in.png"
+			border = {2, 2, 2, 2}
+			stretch = TRUE
+			gap_start_file = "assets/beos_frame_etched_in_gap_start.png"
+			gap_start_border = {2, 0, 0, 0}
+			gap_end_file = "assets/beos_frame_etched_in_gap_end.png"
+			gap_end_border = {0, 2, 0, 0}
+			gap_side = TOP
+		}
+		image
+		{
+			function = SHADOW
+			detail = "frame"
+			shadow = ETCHED_OUT
+			file = "assets/beos_frame_etched_out.png"
+			border = {2, 2, 2, 2}
+			stretch = TRUE
+		}
+		image
+		{
+			function = SHADOW_GAP
+			detail = "frame"
+			shadow = ETCHED_OUT
+			file = "assets/beos_frame_etched_out.png"
+			border = {2, 2, 2, 2}
+			stretch = TRUE
+			gap_start_file = "assets/beos_frame_etched_out_gap_start.png"
+			gap_start_border = {2, 0, 0, 0}
+			gap_end_file = "assets/beos_frame_etched_out_gap_end.png"
+			gap_end_border = {0, 2, 0, 0}
+			gap_side = TOP
+		}
+		image
+		{
+			function = SHADOW
+			detail = "frame"
+			shadow = OUT
+			file = "assets/beos_frame_out.png"
+			border = {2, 2, 2, 2}
+			stretch = TRUE
+		}
+		image
+		{
+			function = SHADOW_GAP
+			detail = "frame"
+			shadow = OUT
+			file = "assets/beos_frame_out.png"
+			border = {2, 2, 2, 2}
+			stretch = TRUE
+			gap_start_file = "assets/beos_frame_out_gap_start.png"
+			gap_start_border = {2, 0, 0, 0}
+			gap_end_file = "assets/beos_frame_out_gap_end.png"
+			gap_end_border = {0, 2, 0, 0}
+			gap_side = TOP
+		}
+	}
+}
+
+class "GtkFrame" style "frame"

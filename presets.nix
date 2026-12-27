@@ -696,4 +696,71 @@
     shadow = "#aca899";
     disabledfg = "#aca899";
   };
+
+  # BeOS R5, as the look "beos" of the Olo desktop draws it
+  # (https://github.com/benmyles/olo, crates/theme/src/lib.rs). The title bar
+  # is the yellow of the window tab. A selected row of a list is gray with
+  # black text, as in BeOS R5 (the Be Book). `accent` is the blue of the
+  # controls (Olo's `control_highlight`): the filled part of a slider.
+  # "beos-dark" is the dark palette of Olo, with the shadow and the border one
+  # step darker for dev/contrast.py.
+  beos = {
+    bgcolor = "#d8d8d8";
+    fgcolor = "#000000";
+    border = "#606060";
+    selectedbg = "#b0b0b0";
+    selectedtext = "#000000";
+    accent = "#6698cb";
+    activetitle = "#ffcb00";
+    activetitle1 = "#ffe680";
+    activetitletext = "#000000";
+    inactivetitle = "#e8e8e8";
+    inactivetitletext = "#505050";
+    basecolor = "#ffffff";
+    basefg = "#000000";
+    tooltipbg = "#ffffd6";
+    tooltipfg = "#000000";
+    buttonscolor = "#000000";
+    desktop = "#336698";
+    highlight = "#ffffff";
+    shadow = "#989898";
+    focuscolor = "#0000e5";
+    # The fill of a progress bar is the blue of BeOS. Black text has a better
+    # contrast than white over all of the fill.
+    statusbar = "#3296ff";
+    statusbartext = "#000000";
+    # The selected item of a menu. White text on the gray of Olo has a
+    # contrast of 2.9, thus the text is black, as in BeOS R5.
+    menuselectedbg = "#989898";
+    menuselectedtext = "#000000";
+  };
+  beos-dark = {
+    bgcolor = "#2b2b2b";
+    fgcolor = "#e0e0e0";
+    border = "#000000";
+    selectedbg = "#484848";
+    selectedtext = "#ffffff";
+    accent = "#5082be";
+    activetitle = "#e8b400";
+    activetitle1 = "#fad046";
+    activetitletext = "#000000";
+    inactivetitle = "#464646";
+    inactivetitletext = "#bebebe";
+    basecolor = "#1c1c1c";
+    basefg = "#e6e6e6";
+    tooltipbg = "#464636";
+    tooltipfg = "#f0f0e6";
+    buttonscolor = "#e0e0e0";
+    desktop = "#1f3347";
+    highlight = "#5a5a5a";
+    shadow = "#1a1a1a";
+    focuscolor = "#6090ff";
+    statusbar = "#3c8ce6";
+    statusbartext = "#000000";
+    menubg = "#323232";
+    menuselectedbg = "#5a5a5a";
+    menuselectedtext = "#ffffff";
+  };
 }
+# The themes of the Olo desktop, light and dark: olo-<theme>, olo-<theme>-dark.
+// import ./olo.nix

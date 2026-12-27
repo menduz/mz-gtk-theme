@@ -19,11 +19,11 @@ nix develop
 | `update-screenshots`        | make them and copy them to `screenshots/` and `demos/` |
 | `update-icon-sheets`        | draw all the icons of SE98 in `screenshots/icons-*.png` |
 | `preview-theme <preset>`    | open the showcase window with a scheme, on your own display |
-| `win-classic-screenshot`    | the screenshot script, on a theme that is already built |
+| `mz-screenshot`    | the screenshot script, on a theme that is already built |
 | `nix fmt`                   | format the Nix files                             |
 
 The name of a package is the name of the preset. `nix build .#default` builds
-a theme with three schemes, `win-classic`.
+a theme with three schemes, `mz`.
 
 `preview-theme` takes a command after the preset. Thus
 `preview-theme luna gtk3-widget-factory` opens the widget factory in place of
@@ -78,7 +78,7 @@ tokens. The build replaces each token with a color. These files hold tokens:
 | `xfwm4/themerc`                                  | title bar and bar colors, `xfwmbuttons` |
 | `xfwm4/*.xpm`                                    | `buttonscolor`                  |
 | `index.theme`                                    | `themename`                     |
-| `rofi/win-classic.rasi`                          | the menu and text box colors    |
+| `rofi/mz.rasi`                          | the menu and text box colors    |
 
 `aurorae.nix` makes the KWin decoration, an Aurorae theme. It holds no token.
 `pixelmap.nix` writes each SVG file from pixel maps, with one character for
@@ -118,6 +118,16 @@ theme that holds the icon.
 
 ## The interface font
 
+BeOS draws its interface with Swis721, the Helvetica of Bitstream, at 12
+pixels and with antialiasing. The screenshots use FreeSans of GNU FreeFont
+(`pkgs.freefont_ttf`), which comes from the Nimbus Sans of URW, a Helvetica,
+at 9 points (12 pixels at 96 dots per inch), antialiased. A configuration gets
+the same text with `fonts.packages = [ pkgs.freefont_ttf ]` and the name
+"FreeSans" first in `fonts.fontconfig.defaultFonts.sansSerif`. `baseFontSize`
+is 9 for that reason.
+
+The font of Windows 9x is still in the repository:
+
 `fonts/` holds the two files of the FontStruction "MS Sans Serif" by "lou",
 each one with the license and the readme of the author. `fonts/default.nix`
 makes the package, and the flake gives it as `packages.<system>.ms-sans-serif`.
@@ -140,8 +150,8 @@ Thus the two files make one family with two styles, and a description such as
 author made them.
 
 The font puts each line of a glyph on a whole pixel at 8 points and 96 dpi,
-which is the size of the interface of Windows 9x. `baseFontSize` changes it.
-The screenshots below use that size.
+which is the size of the interface of Windows 9x. Set `baseFontSize` to 8 for
+it.
 
 An antialiased line gets a gray edge, thus the text of a pixel font becomes
 blurry. `fonts/60-ms-sans-serif.conf` stops the antialiasing of this family
@@ -150,6 +160,30 @@ reads that directory of each package of `fonts.packages`, so the rule comes to
 every toolkit. A GTK program also reads the keys of `fontRendering`, but a Qt
 program reads fontconfig alone: without this file the text of a Qt6 window is
 blurry and the text of a GTK window is sharp.
+
+## The look of BeOS and the themes of Olo
+
+The controls of this theme have the look of BeOS, as the Olo desktop
+(https://github.com/benmyles/olo) draws it. `beos.py` draws their images in the
+build with the Python standard library, from the colors of the attribute set
+`beos` of `scheme.nix`, which follow the color functions of Olo (`tint`,
+`shade`, `mix`). The GTK2 images are also what Qt5 and Qt6 draw with.
+
+`olo.nix` holds the themes of Olo as presets, `olo-<theme>` and
+`olo-<theme>-dark`, and `presets.nix` takes them in. Do not change `olo.nix` by
+hand. To write it again from a new version of Olo:
+
+1. Copy `crates/theme` of Olo to `dev/olo-dump/olo-theme/`, and put
+   `dev/olo-dump/olo-theme.Cargo.toml` in it as its `Cargo.toml`.
+2. In `dev/olo-dump/`, `cargo run --release > olo-themes.json` prints the
+   palettes of all the themes, light and dark.
+3. `python3 -I dev/olo-presets.py olo-themes.json > olo.nix`.
+
+`dev/olo-presets.py` moves a color of Olo that is below a limit of
+`dev/contrast.py` to black or to white, and stops if a preset still fails. A
+selected row of a list has the list selection of Olo, gray in BeOS.
+`screenshots/mz-olo-light.png` and `mz-olo-dark.png` show
+the desktop of each theme of Olo.
 
 ## How the build makes the screenshots
 
@@ -170,11 +204,11 @@ window with one widget of each kind. It opens the first menu. It then writes
 the file in `READY_FILE` to show that the screenshot is ready. The menu opens
 above the list on the left. Thus it hides no important widget.
 
-![The showcase window with the windows-standard scheme](screenshots/win-classic-standard.png)
+![The showcase window with the windows-standard scheme](screenshots/mz-standard.png)
 
-![The showcase window with the dark scheme](screenshots/win-classic-dark.png)
+![The showcase window with the dark scheme](screenshots/mz-dark.png)
 
-`demos/` holds the windows of two demos of each toolkit, from `gtk3-demo` and
+`demos/` holds the windows of three demos of each toolkit, from `gtk3-demo` and
 `gtk4-demo`. The script takes them with the `windows-standard` scheme, which
 AGENTS.md asks for. `demos` in `dev/screenshot.sh` holds the names of the demos.
 
@@ -186,14 +220,15 @@ AGENTS.md asks for. `demos` in `dev/screenshot.sh` holds the names of the demos.
   the `solid-csd` style. The frame must be the same as the frame of Xfwm4 in
   `screenshots/`. GTK4 puts a transparent border around the frame for the
   resize, and the script removes it.
+- `sidebar` shows a stack sidebar, a list of the pages of a stack.
 
 To add a scheme to `screenshots/`, add its preset to `shown` in `flake.nix`.
 Then run `update-screenshots`. Each preset that has a `-dark` preset gets one
 screenshot of each of its two schemes, the desktop with the inactive window:
-`win-classic-<preset>-light.png` and `win-classic-<preset>-dark.png`. The
+`mz-<preset>-light.png` and `mz-<preset>-dark.png`. The
 screenshots of the widgets show only the schemes of `shown`.
 
-`screenshots/win-classic.png` shows the desktop of each scheme of Windows 95,
+`screenshots/mz.png` shows the desktop of each scheme of Windows 95,
 98 and 2000 in one picture, with the name of the preset below it. `classic` in
 `flake.nix` gives these presets, and `sheets` in `dev/screenshots.nix` makes
 the picture.
@@ -273,6 +308,202 @@ The same script writes `<name>/gtk-3.0/gtk-dark.css` from the dark scheme.
 `checks.css-combined` reads both style sheets with the parsers of GTK3 and
 GTK4.
 
+## The modules in detail
+
+### The three schemes
+
+A theme holds a light scheme, a dark scheme and a high contrast scheme:
+
+```nix
+programs.mz-gtk-theme = {
+  enabled = true;
+  name = "mz";
+  variant = "dark";
+
+  light.preset = "windows-standard"; # Windows XP "Windows Standard"
+  dark.preset = "dark"; # Redmond97 SE "Dusk Red"
+  contrast = null;
+};
+```
+
+A scheme takes two keys:
+
+| Key      | Meaning                                                  |
+| -------- | -------------------------------------------------------- |
+| `preset` | the name of a scheme in `presets.nix`                    |
+| `colors` | single colors, which win over the same color of `preset` |
+
+A scheme that is null takes the colors of another one. A configuration that
+gives only `dark` gets the dark scheme in all three. When `contrast` is null,
+the high contrast scheme follows the color scheme.
+
+The theme has these directories below `share/themes`:
+
+| Name                    | Contents                                                       |
+| ----------------------- | -------------------------------------------------------------- |
+| `mz-light`     | the light scheme                                               |
+| `mz-dark`      | the dark scheme                                                |
+| `mz-contrast`  | the high contrast scheme                                       |
+| `mz`           | the three schemes in one GTK4 style sheet; else the light one  |
+
+GTK2, GTK3, GTK4, Xfwm4 and rofi select a scheme by its name. The GTK4 style
+sheet of `mz` holds a block for `@media (prefers-color-scheme: dark)`
+and one for `@media (prefers-contrast: more)`. Thus a program with that theme
+follows the color scheme and the contrast of the desktop, also while it runs.
+
+The theme of each scheme also holds an icon theme below `share/icons/<name>`:
+the action icons of SE98kde in the colors of the scheme. The icons of the window
+buttons come from SE98. The theme inherits SE98, which looks for missing icons
+in Chicago95, then Papirus symbolic icons, then Adwaita.
+
+A scheme can also start from a preset and change single colors:
+
+```nix
+dark = {
+  preset = "dark";
+  colors = {
+    activetitle = "#1a3a6c";
+    activetitle1 = "#2a5a9c";
+  };
+};
+```
+
+### A program that libadwaita draws
+
+libadwaita reads a theme only from `GTK_THEME`. Give it the theme with the
+three schemes, for that program alone:
+
+```sh
+GTK_THEME=mz ghostty
+```
+
+Do not set `GTK_THEME` for the session. GTK3 and GTK4 then read no theme from
+GSettings, and stay on one scheme.
+
+### The scheme of a running session
+
+`variant` gives the scheme of a new session. A running session takes another
+scheme from these values, and none of them needs a rebuild:
+
+| Value                                              | Who reads it                                |
+| -------------------------------------------------- | ------------------------------------------- |
+| `org.gnome.desktop.interface gtk-theme`            | GTK3, GTK4, kwm and rofi                    |
+| `org.gnome.desktop.interface icon-theme`           | GTK3 and GTK4                               |
+| `org.gnome.desktop.interface color-scheme`         | libadwaita, a program that follows dark     |
+| `org.gnome.desktop.a11y.interface high-contrast`   | libadwaita, through the settings portal     |
+
+A script that changes to the light scheme sets the four:
+
+```sh
+gsettings set org.gnome.desktop.interface gtk-theme mz-light
+gsettings set org.gnome.desktop.interface icon-theme mz-light
+gsettings set org.gnome.desktop.interface color-scheme prefer-light
+gsettings set org.gnome.desktop.a11y.interface high-contrast false
+```
+
+A GTK3 or GTK4 program that runs takes the new scheme at once. GTK finds a
+theme in `$XDG_DATA_DIRS/themes`, so the theme must be in a profile.
+`installPackages` puts it there.
+
+GTK 4.22 reads the color scheme from the settings portal at the start, but
+applies it to `@media (prefers-color-scheme)` only after the first change. A
+GTK4 program without libadwaita that starts with the dark scheme thus shows the
+light rules of `mz`. libadwaita gives the color scheme to GTK itself,
+so a libadwaita program has no such fault. A GTK4 program without libadwaita
+reads the theme of its scheme by name, and does not use `mz`.
+
+### Options
+
+| Option                      | Default            | Meaning                                            |
+| --------------------------- | ------------------ | -------------------------------------------------- |
+| `enabled`                   | `false`            | whether the module writes anything                  |
+| `name`                      | `"mz"`    | the name of the theme below `share/themes`          |
+| `light`, `dark`, `contrast` | `null`             | the schemes; refer to "The three schemes"           |
+| `variant`                   | `"dark"`           | `light`, `dark` or `contrast`: the start scheme     |
+| `titlebarButtons`           | all                | the buttons of a title bar                          |
+| `decorationLayout`          | that of the theme  | `gtk-decoration-layout`, the buttons that GTK draws |
+| `windowManagerButtonLayout` | that of the theme  | the buttons that the window manager draws           |
+| `baseFontSize`              | `9`                | the size of the interface font, in points           |
+| `iconTheme`                 | that of the scheme | SE98, Chicago95, Papirus symbolic, then Adwaita     |
+| `cursorTheme`               | Adwaita 16         | the cursor theme                                    |
+| `fontRendering`             | 96 dpi, hintslight | antialias, hinting, subpixel order and dpi          |
+| `gtk3Settings`              | `{ }`              | keys to add to the GTK3 settings, or to replace     |
+| `gtk4Settings`              | `{ }`              | keys to add to the GTK4 settings, or to replace     |
+| `extraCss`                  | `""`               | style sheet rules below the theme                   |
+| `installPackages`           | `true`             | whether the theme goes into the profile             |
+
+Xfwm4 reads the theme by name. Set the same name in the property
+`/general/theme` of the channel `xfwm4`.
+
+KWin reads the decoration from `share/aurorae/themes/<name>`. Select it in
+System Settings, or write these keys in `~/.config/kwinrc`:
+
+```ini
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__mz-standard
+ButtonsOnLeft=M
+ButtonsOnRight=IAX
+```
+
+Plasma reads the panel style from `share/plasma/desktoptheme/<name>`. Select
+it in System Settings, or write these keys in `~/.config/plasmarc`:
+
+```ini
+[Theme]
+name=mz-standard
+```
+
+### The interface font
+
+The theme names no font and installs none. It takes the first family of
+`fonts.fontconfig.defaultFonts.sansSerif` and writes it in the GTK settings, in
+`~/.gtkrc-2.0` for the GTK2 style of Qt, and in the title bar of a GTK4
+program. `baseFontSize` gives the size, in points. Thus a program that reads a
+GTK setting and a program that asks fontconfig alone draw with one font.
+
+Windows 9x draws its interface with MS Sans Serif at 8 points. `fonts/` holds
+that font, and the flake gives it as `packages.<system>.ms-sans-serif`:
+
+```nix
+{
+  fonts.packages = [ mz-gtk-theme.packages.x86_64-linux.ms-sans-serif ];
+  fonts.fontconfig.defaultFonts.sansSerif = [ "MS Sans Serif" ];
+}
+```
+
+The font draws a pixel grid, so a web page and a document also get that grid. A
+configuration that wants that grid in the interface alone names another family
+in the list, and the theme then follows it:
+
+```nix
+{ fonts.fontconfig.defaultFonts.sansSerif = [ "DejaVu Sans" ]; }
+```
+
+A standalone Home Manager reads no NixOS option. It gets the family of
+`osConfig` when Home Manager runs as a NixOS module, and `sans-serif` when it
+runs alone; fontconfig then selects the font.
+
+### A program that draws its own scroll bar
+
+GTK4 draws a scroll bar on top of the content. The theme paints the trough with
+a dither image, which then hides the text below the bar.
+`config.programs.mz-gtk-theme.scrollbarCss` is a style sheet that shows
+the slider alone. Give the file to such a program, for example with the
+`gtk-custom-css` key of Ghostty.
+
+### rofi
+
+Each scheme has a rofi theme with the menu style: a raised 3D frame, a sunken
+text box and the selection color on the selected row. The file is
+`share/themes/<name>/rofi/mz.rasi` in the package of the scheme. The
+theme gives no font, so rofi uses its own `font` setting.
+
+```nix
+programs.rofi.theme =
+  "${mz-gtk-theme.packages.${system}.dark}/share/themes/mz-dark/rofi/mz.rasi";
+```
+
 ## More options
 
 [README.md](README.md) gives the option `colors`. These are the three other
@@ -281,11 +512,11 @@ options of `mkScheme`.
 ### name
 
 The name of the theme. It sets the directory below `share/themes` and the value
-of `gtk-theme-name`. The default is `win-classic-theme`.
+of `gtk-theme-name`. The default is `mz-gtk-theme`.
 
 The flake gives a different name to each preset package. The name is
-`win-classic-<preset>`. The two exceptions are `win-classic-98` for
-`windows-classic` and `win-classic-standard` for `windows-standard`.
+`mz-<preset>`. The two exceptions are `mz-98` for
+`windows-classic` and `mz-standard` for `windows-standard`.
 
 ### Calculated colors
 
@@ -351,7 +582,7 @@ must set the same order at another place.
 nix build .#default
 ```
 
-The default package is a theme with three schemes, `win-classic`: the light
+The default package is a theme with three schemes, `mz`: the light
 scheme is "Windows Standard", the dark scheme is "Dusk Red", and the contrast
 scheme is "windows-classic". It has all the title bar buttons.
 
@@ -364,7 +595,7 @@ Windows 98:
 nix build .#windows-classic
 ```
 
-The name of this theme is `win-classic-98`. The face color is `#c0c0c0`. The
+The name of this theme is `mz-98`. The face color is `#c0c0c0`. The
 title bar is navy `#000080`. The light edge is white and the dark edge is gray
 `#808080`.
 
@@ -383,7 +614,7 @@ The values in `colors` have priority over the values of the preset. This
 example takes Luna and makes the title bar red:
 
 ```nix
-inputs.win-classic-theme.packages.${system}.luna.override (old: {
+inputs.mz-gtk-theme.packages.${system}.luna.override (old: {
   name = "win-luna-red";
   colors = old.colors // {
     activetitle = "#6c2525";
@@ -400,7 +631,7 @@ A tiling window manager does not use the minimize button or the maximize
 button. Remove them:
 
 ```nix
-pkgs.win-classic-theme.override {
+pkgs.mz-gtk-theme.override {
   titlebarButtons = {
     minimize = false;
     maximize = false;
@@ -417,8 +648,8 @@ To keep only the minimize button, set `maximize = false` alone. The result is
 Change one color and keep the other defaults:
 
 ```nix
-pkgs.win-classic-theme.override {
-  name = "win-classic-teal";
+pkgs.mz-gtk-theme.override {
+  name = "mz-teal";
   colors = {
     selectedbg = "#1c6664";
     activetitle = "#1c6664";
@@ -433,7 +664,7 @@ Set both multipliers to `1.0` and both gains to zero. The light edge and the
 dark edge then get the color of `bgcolor`. The widgets become flat:
 
 ```nix
-pkgs.win-classic-theme.override {
+pkgs.mz-gtk-theme.override {
   colors = {
     highlightMultiplier = 1.0;
     shadowMultiplier = 1.0;
@@ -448,7 +679,7 @@ pkgs.win-classic-theme.override {
 Increase the difference between the two edges:
 
 ```nix
-pkgs.win-classic-theme.override {
+pkgs.mz-gtk-theme.override {
   colors = {
     highlightMultiplier = 1.8;
     shadowMultiplier = 0.4;

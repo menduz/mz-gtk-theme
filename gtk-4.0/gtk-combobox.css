@@ -1,5 +1,48 @@
-/* GTK4 gives an arrow node the icon size of 16px. The caret image is 15px
-   wide, thus the box of the icon takes the width of the image. */
-combobox arrow {
-  -gtk-icon-size: 15px;
+/* GTK4 gives an arrow node the icon size of 16px. */
+combobox arrow,
+dropdown arrow {
+  -gtk-icon-size: 16px;
+}
+
+/* A drop down of GTK4 is the drop down field of a combo box. */
+dropdown > button {
+  margin: 0;
+  padding: 1px 2px 1px 5px;
+  border: 1px solid @field_border_color;
+  background-color: @field_bottom_color;
+  background-image: linear-gradient(
+    to bottom,
+    @field_top_color,
+    @field_bottom_color
+  );
+  box-shadow:
+    inset 1px 1px @light_shadow,
+    inset -1px -1px @field_bevel_color;
+}
+
+dropdown > button:active,
+dropdown > button:checked {
+  background-color: @button_pressed_bottom_color;
+  background-image: linear-gradient(
+    to bottom,
+    @button_pressed_top_color,
+    @button_pressed_bottom_color
+  );
+  box-shadow:
+    inset 1px 1px @button_pressed_shadow_color,
+    inset -1px -1px @button_pressed_light_color;
+}
+
+dropdown > button:disabled {
+  border-color: @button_disabled_border_color;
+}
+
+dropdown arrow {
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_chevron.png");
+  min-width: 16px;
+  min-height: 17px;
+}
+
+dropdown arrow:disabled {
+  -gtk-icon-source: url("../gtk-3.0/assets/beos_chevron_ins.png");
 }

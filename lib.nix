@@ -1,4 +1,4 @@
-# The functions that build win-classic-theme. The flake, the overlay and the
+# The functions that build mz-gtk-theme. The flake, the overlay and the
 # modules call them:
 #
 #   mkScheme { name, colors, ... }          one scheme, from colors (scheme.nix)
@@ -21,7 +21,7 @@ let
   presetColors =
     preset:
     presets.${preset} or (throw ''
-      win-classic-theme: the preset "${preset}" does not exist. The presets are:
+      mz-gtk-theme: the preset "${preset}" does not exist. The presets are:
       ${lib.concatStringsSep " " (lib.attrNames presets)}'');
 
   # The colors of `{ preset, colors }`. A color of `colors` wins over the same
@@ -40,7 +40,7 @@ let
   # Two schemes with the same colors are built one time.
   mkThemeFrom = lib.makeOverridable (
     {
-      name ? "win-classic",
+      name ? "mz",
       colorSchemes ? { },
       preset ? null,
       colors ? { },

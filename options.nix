@@ -9,7 +9,7 @@
   ...
 }:
 let
-  cfg = config.programs.win-classic-theme;
+  cfg = config.programs.mz-gtk-theme;
 
   # Home Manager gives the NixOS configuration in the special argument
   # `osConfig`. NixOS gives no such argument, and a standalone Home Manager
@@ -211,7 +211,7 @@ let
   # paints the trough with the window color and a dither image, which then
   # hides the text below the bar. These rules show the slider alone. A program
   # loads this file above the theme, so it changes that program alone.
-  scrollbarCss = pkgs.writeText "win-classic-scrollbar.css" ''
+  scrollbarCss = pkgs.writeText "mz-scrollbar.css" ''
     scrollbar,
     scrollbar.overlay-indicator,
     scrollbar.horizontal,
@@ -227,16 +227,16 @@ let
   '';
 in
 {
-  options.programs.win-classic-theme = {
-    enabled = lib.mkEnableOption "the win-classic-theme desktop theme";
+  options.programs.mz-gtk-theme = {
+    enabled = lib.mkEnableOption "the mz-gtk-theme desktop theme";
 
     name = lib.mkOption {
       type = lib.types.str;
-      default = "win-classic";
+      default = "mz";
       description = ''
         The name of the theme below `share/themes`. Each scheme is a theme of
         its own, with the name of the scheme after this one, for example
-        `win-classic-dark`. The theme with this name holds all schemes in one
+        `mz-dark`. The theme with this name holds all schemes in one
         GTK4 style sheet.
       '';
     };
@@ -284,10 +284,11 @@ in
 
     baseFontSize = lib.mkOption {
       type = lib.types.int;
-      default = 8;
+      default = 9;
       description = ''
-        The size of the interface font, in points. Windows 9x draws its
-        interface with MS Sans Serif at 8 points.
+        The size of the interface font, in points. BeOS draws its interface
+        with a Helvetica (Swis721) of 12 pixels: 9 points at 96 dots per inch.
+        Windows 9x draws its interface with MS Sans Serif at 8 points.
 
         The theme takes the family from
         `fonts.fontconfig.defaultFonts.sansSerif`. Put the font of `fonts/` in

@@ -20,29 +20,28 @@ style "color-fix-combo" {
 	    image {
                 state = NORMAL
       		function = ARROW
-      		overlay_file = "assets/null.png"
-			overlay_border = { 2, 2, 2, 2 }
-			overlay_stretch = FALSE
+      		overlay_file = "assets/beos_chevron.png"
+						overlay_stretch = FALSE
       		arrow_direction = DOWN
     		   }
 	    image {
                 state = PRELIGHT
       		function = ARROW
-      		overlay_file = "assets/null.png"
+      		overlay_file = "assets/beos_chevron.png"
       		overlay_stretch = FALSE
       		arrow_direction = DOWN
     		   }
 	    image {
                 state = ACTIVE
       		function = ARROW
-      		overlay_file = "assets/null.png"
+      		overlay_file = "assets/beos_chevron.png"
       		overlay_stretch = FALSE
       		arrow_direction = DOWN
     		   }
 	    image {
                 state = INSENSITIVE
       		function = ARROW
-      		overlay_file = "assets/null.png"
+      		overlay_file = "assets/beos_chevron_ins.png"
       		overlay_stretch = FALSE
       		arrow_direction = DOWN
     		   }
@@ -50,8 +49,8 @@ style "color-fix-combo" {
 		{
 			function = BOX
 			state = NORMAL
-			file = "assets/combobox.png"
-			border = {3, 25, 4, 4}
+			file = "assets/beos_field.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 
 		}
@@ -60,8 +59,8 @@ style "color-fix-combo" {
 		{
 			function = BOX
 			state = PRELIGHT
-			file = "assets/combobox.png"
-			border = {3, 25, 4, 4}
+			file = "assets/beos_field.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 		}
 
@@ -70,8 +69,8 @@ style "color-fix-combo" {
 		{
 			function = BOX
 			state = INSENSITIVE
-			file = "assets/combobox_ins.png"
-			border = {3, 25, 4, 4}
+			file = "assets/beos_field_disabled.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 		}
 
@@ -80,8 +79,8 @@ style "color-fix-combo" {
 		{
 			function = BOX
 			state = ACTIVE
-			file = "assets/combobox_checked.png"
-			border = {3, 25, 4, 4}
+			file = "assets/beos_field_pressed.png"
+			border = {3, 3, 3, 3}
 			stretch = TRUE
 		}
 
@@ -117,7 +116,7 @@ style "color-fix-combo2" {
 			function = SHADOW
 			detail = "entry"
                         state = NORMAL
-			file = "assets/entry2.png"
+			file = "assets/beos_entry2.png"
 			border = {2, 0, 2, 2}
 			stretch	= TRUE
 		}
@@ -127,7 +126,7 @@ style "color-fix-combo2" {
 			function = SHADOW
 			detail = "entry"
                         state = INSENSITIVE
-			file = "assets/entry2_ins.png"
+			file = "assets/beos_entry2_ins.png"
 			border = {2, 0, 2, 2}
 			stretch	= TRUE
 		}
@@ -137,7 +136,7 @@ style "color-fix-combo2" {
 			function = SHADOW
 			detail = "entry"
                         state = NORMAL
-			file = "assets/entry2.png"
+			file = "assets/beos_entry2.png"
 			border = {2, 0, 2, 2}
 			stretch	= TRUE
 		}
@@ -147,7 +146,7 @@ style "color-fix-combo2" {
 			function = SHADOW
 			detail = "entry"
                         state = INSENSITIVE
-			file = "assets/entry2_ins.png"
+			file = "assets/beos_entry2_ins.png"
 			border = {2, 0, 2, 2}
 			stretch	= TRUE
 		}
@@ -158,7 +157,7 @@ style "color-fix-combo2" {
     	{
 			function = FOCUS
 			detail = "entry"
-			file = "assets/entry2.png"
+			file = "assets/beos_entry2.png"
 			border = {2, 0, 2, 2}
 			stretch	= TRUE
     	}

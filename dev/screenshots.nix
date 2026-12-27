@@ -40,6 +40,7 @@
   chicago95,
   librsvg,
   liberation_ttf,
+  freefont_ttf,
   opensnitch-ui,
   update-icon-sheets,
   themes,
@@ -47,7 +48,7 @@
   sheets ? { },
 
   # The scheme of the screenshots of the demos. AGENTS.md asks for this one.
-  demoTheme ? "win-classic-standard",
+  demoTheme ? "mz-standard",
 }:
 let
   # The icon theme of each scheme inherits SE98, and SE98 inherits Chicago95.
@@ -55,12 +56,12 @@ let
 
   # The window with one widget of each kind. The screenshot script starts it.
   showcase =
-    runCommandCC "win-classic-showcase"
+    runCommandCC "mz-showcase"
       {
         nativeBuildInputs = [ pkg-config ];
         buildInputs = [ gtk3 ];
         meta = {
-          description = "Widget showcase window for the screenshots of win-classic-theme";
+          description = "Widget showcase window for the screenshots of mz-gtk-theme";
           mainProgram = "showcase";
         };
       }
@@ -70,7 +71,7 @@ let
           $(pkg-config --cflags --libs gtk+-3.0)
       '';
 
-  disableProgressPulse = runCommandCC "win-classic-disable-progress-pulse" { } ''
+  disableProgressPulse = runCommandCC "mz-disable-progress-pulse" { } ''
     mkdir -p "$out/lib"
     $CC -shared -fPIC -O2 -Wall -Wextra \
       -o "$out/lib/disable-progress-pulse.so" \
@@ -96,7 +97,7 @@ let
           stylePlugin
         ];
         meta = {
-          description = "Qt widget showcase window for the screenshots of win-classic-theme";
+          description = "Qt widget showcase window for the screenshots of mz-gtk-theme";
           mainProgram = name;
         };
       }
@@ -121,12 +122,14 @@ let
     pkgConfigName = "Qt6Widgets";
   };
 
-  # The interface font of the theme. Liberation stays beside it, because the
-  # pixel font holds no glyph for the arrows and the marks of a widget factory.
+  # The interface font of the screenshots: FreeSans (GNU FreeFont, from the
+  # Nimbus Sans of URW), a Helvetica as the Swis721 of BeOS, antialiased. The
+  # pixel font of Windows 9x and Liberation stay beside it.
   msSansSerif = callPackage ../fonts { };
 
   baseFontsConf = makeFontsConf {
     fontDirectories = [
+      freefont_ttf
       msSansSerif
       liberation_ttf
     ];
@@ -135,7 +138,7 @@ let
   # `makeFontsConf` reads the font directories of a package, and not its
   # `etc/fonts/conf.d`. The rule of the font package comes in here, so the
   # screenshots show the text of a session of a user.
-  fontsConf = writeText "win-classic-fonts.conf" ''
+  fontsConf = writeText "mz-fonts.conf" ''
     <?xml version="1.0"?>
     <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
     <fontconfig>
@@ -147,7 +150,7 @@ let
   # The X server, the window manager and the applications, with an environment
   # that holds no setting of the user.
   screenshot = writeShellApplication {
-    name = "win-classic-screenshot";
+    name = "mz-screenshot";
     runtimeInputs = [
       dbus
       xvfb
@@ -204,7 +207,7 @@ let
   # with four desktops on each row.
   sheetCommands = lib.mapAttrsToList (sheet: entries: ''
     dir=$TMPDIR/sheet-${sheet}
-    win-classic-screenshot "$dir" --desktop-only \
+    mz-screenshot "$dir" --desktop-only \
       ${lib.escapeShellArgs (map (e: "${e.package}/share/themes/${e.name}") entries)}
     magick montage -font ${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf \
       -pointsize 22 -background '#808080' -tile 4x -geometry +6+6 \
@@ -227,16 +230,16 @@ in
   inherit showcase screenshot;
 
   screenshots =
-    runCommand "win-classic-screenshots"
+    runCommand "mz-screenshots"
       {
         nativeBuildInputs = [
           screenshot
           imagemagick
         ];
-        meta.description = "Screenshots of win-classic-theme";
+        meta.description = "Screenshots of mz-gtk-theme";
       }
       ''
-        win-classic-screenshot ${lib.escapeShellArgs demoArgs} "$out" \
+        mz-screenshot ${lib.escapeShellArgs demoArgs} "$out" \
           ${lib.escapeShellArgs themeDirs}
         ${lib.concatStringsSep "\n" sheetCommands}
       '';

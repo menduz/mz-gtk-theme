@@ -22,6 +22,9 @@ TEXT = [
     ("fgcolor", "bgcolor", 4.5, "text on 3D objects"),
     ("basefg", "basecolor", 4.5, "text in text boxes and lists"),
     ("selectedtext", "selectedbg", 4.5, "selected text"),
+    ("menuselectedtext", "menuselectedbg", 4.5, "selected menu item"),
+    ("fgcolor", "menuground", 4.5, "text in menus"),
+    ("menudisabled", "menuground", 1.4, "disabled menu item"),
     ("tooltipfg", "tooltipbg", 4.5, "tool tip text"),
     ("buttonscolor", "bgcolor", 4.5, "window button glyphs"),
     # The title is bold.
@@ -37,6 +40,14 @@ TEXT = [
 ]
 
 # (lighter, darker, minimum contrast)
+# A window this dark (relative luminance) has no room for a shadow and a
+# border that are darker by 1.2 each: its light edge alone gives the 3D shape,
+# and the two dark edges are not checked.
+NEAR_BLACK = 0.025
+# A window this light has no room for a light edge that is lighter by 1.15:
+# its dark edges give the 3D shape, and the light edge is not checked.
+NEAR_WHITE = 0.863
+
 EDGES = [
     ("highlight", "bgcolor", 1.15),
     # The shadow of "dark" is 1.22 darker than its bgcolor.
@@ -93,6 +104,12 @@ def check(name, colors):
     known = EXCEPTIONS.get(name, set())
     for color, background, minimum, reason in TEXT:
         ratio = contrast(colors[color], colors[background])
+        # A preset with no menu colors has the selection in its menus.
+        if (color, background) == ("menuselectedtext", "menuselectedbg") and (
+            colors[color],
+            colors[background],
+        ) == (colors["selectedtext"], colors["selectedbg"]):
+            continue
         if (color, background) in known:
             if ratio >= minimum:
                 faults.append(
@@ -113,6 +130,11 @@ def check(name, colors):
     if name != "dark" and colors["activetitle"] == colors["activetitle1"]:
         faults.append("the title bar has one color: activetitle1 is activetitle")
     for lighter, darker, minimum in EDGES:
+        window = luminance(colors["bgcolor"])
+        if lighter != "highlight" and window < NEAR_BLACK:
+            continue
+        if lighter == "highlight" and window > NEAR_WHITE:
+            continue
         ratio = contrast(colors[lighter], colors[darker])
         if luminance(colors[lighter]) <= luminance(colors[darker]) or ratio < minimum:
             faults.append(

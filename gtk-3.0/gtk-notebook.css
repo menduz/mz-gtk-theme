@@ -57,86 +57,109 @@ notebook.frame > header.right {
 notebook.frame > stack {
   margin: 0px;
   border: 1px solid @borders;
-  border-top: 1px solid @light_shadow;
-  border-left: 1px solid @light_shadow;
   padding: 2px;
   background-color: @notebook_bg_color;
-  box-shadow: inset -1px -1px @dark_shadow;
+  box-shadow:
+    inset 1px 1px @tab_light_color,
+    inset -1px -1px @tab_shadow_color;
 }
 
 /* Tab colors and border images */
+/* The slanted folder tabs of BeOS. A tab behind is darker and ends on the
+   frame of the page. The selected tab is 2px longer: it covers the line and
+   the light of the frame. Its name is bold. */
 
 notebook tab {
   border-style: solid;
   border-radius: 0;
   border-color: transparent;
-  color: @theme_fg_color;
-  background-color: @notebook_bg_color;
+  color: @tab_behind_text_color;
+  background-color: @tab_behind_color;
+  background-clip: padding-box;
   outline-width: 0;
 }
 
 notebook tab:checked {
   color: @theme_fg_color;
-  border-color: @borders;
   background-color: @notebook_bg_color;
+}
+
+notebook tab:checked label {
+  font-weight: bold;
 }
 
 notebook > header {
   background-color: @theme_bg_color;
 }
 
+notebook > header.top > tabs,
+notebook > header.bottom > tabs {
+  padding-left: 8px;
+}
+
+notebook > header.left > tabs,
+notebook > header.right > tabs {
+  padding-top: 8px;
+}
+
+notebook > header.top > tabs > tab,
+notebook > header.bottom > tabs > tab {
+  padding: 3px 6px;
+}
+
+notebook > header.left > tabs > tab,
+notebook > header.right > tabs > tab {
+  padding: 6px 3px;
+}
+
 /* Top tabs */
 
 notebook > header.top > tabs > tab {
-  border-width: 5px 5px 2px 5px;
-  border-image: url("assets/tab_top_checked.png");
-  border-image-slice: 5 5 2 5;
+  border-width: 2px 11px 0 11px;
+  border-image: url("assets/beos_tab_top.png") 2 11 0 11;
 }
 
 notebook > header.top > tabs > tab:checked {
-  margin-bottom: -1px;
-  border-image: url("assets/tab_top.png");
-  border-image-slice: 5 5 2 5;
+  margin-bottom: -2px;
+  border-width: 2px 11px 2px 11px;
+  border-image: url("assets/beos_tab_checked_top.png") 2 11 2 11;
 }
 
 /* Bottom tabs */
 
 notebook > header.bottom > tabs > tab {
-  border-width: 2px 5px 5px 5px;
-  border-image: url("assets/tab_bottom_checked.png");
-  border-image-slice: 2 5 5 5;
+  border-width: 0 11px 2px 11px;
+  border-image: url("assets/beos_tab_bottom.png") 0 11 2 11;
 }
 
 notebook > header.bottom > tabs > tab:checked {
   margin-top: -2px;
-  border-image: url("assets/tab_bottom.png");
-  border-image-slice: 2 5 5 5;
+  border-width: 2px 11px 2px 11px;
+  border-image: url("assets/beos_tab_checked_bottom.png") 2 11 2 11;
 }
 
 /* Right side tabs */
 
 notebook > header.right > tabs > tab {
-  border-width: 4px 8px 6px 0px;
-  border-image: url("assets/tab_right_checked.png");
-  border-image-slice: 4 8 6 0;
+  border-width: 11px 2px 11px 0;
+  border-image: url("assets/beos_tab_right.png") 11 2 11 0;
 }
 
 notebook > header.right > tabs > tab:checked {
   margin-left: -2px;
-  border-image: url("assets/tab_right.png");
-  border-image-slice: 4 8 6 0;
+  border-width: 11px 2px 11px 2px;
+  border-image: url("assets/beos_tab_checked_right.png") 11 2 11 2;
 }
 
 /* Left side tabs */
 
 notebook > header.left > tabs > tab {
-  border-width: 4px 0 6px 8px;
-  border-image: url("assets/tab_left_checked.png");
-  border-image-slice: 4 0 6 8;
+  border-width: 11px 0 11px 2px;
+  border-image: url("assets/beos_tab_left.png") 11 0 11 2;
 }
 
 notebook > header.left > tabs > tab:checked {
-  margin-right: -1px;
-  border-image: url("assets/tab_left.png");
-  border-image-slice: 4 0 6 8;
+  margin-right: -2px;
+  border-width: 11px 2px 11px 2px;
+  border-image: url("assets/beos_tab_checked_left.png") 11 2 11 2;
 }

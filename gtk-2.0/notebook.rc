@@ -13,8 +13,8 @@ style "notebook"
 		image 
 		{
 			function = BOX
-			file = "assets/notebook.png"
-			border = {3, 3, 3, 3}
+			file = "assets/beos_notebook.png"
+			border = {2, 2, 2, 2}
 			stretch	= TRUE
       	}
 		
@@ -25,8 +25,8 @@ style "notebook"
 		{
 			function = EXTENSION
 			state = ACTIVE
-			file = "assets/tab_top.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_tab_top.png"
+			border = {11, 11, 2, 0}
 			stretch	= TRUE
 			gap_side = BOTTOM
 		}
@@ -35,8 +35,8 @@ style "notebook"
 		image 
 		{
 			function = EXTENSION
-			file = "assets/tab_top_checked.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_tab_checked_gtk2_top.png"
+			border = {11, 11, 2, 2}
 			stretch = TRUE
 			gap_side = BOTTOM
 		}
@@ -49,8 +49,8 @@ style "notebook"
 		{
 			function = EXTENSION
 			state = ACTIVE
-            		file = "assets/tab_bottom.png"
-			border = {8, 8, 8, 8}
+            		file = "assets/beos_tab_bottom.png"
+			border = {11, 11, 0, 2}
 			stretch	= TRUE
 			gap_side = TOP
 		}
@@ -59,8 +59,8 @@ style "notebook"
 		image 
 		{
 			function = EXTENSION
-			file = "assets/tab_bottom_checked.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_tab_checked_gtk2_bottom.png"
+			border = {11, 11, 2, 2}
 			stretch	= TRUE
 			gap_side = TOP
 		}
@@ -72,8 +72,8 @@ style "notebook"
 		{
 			function = EXTENSION
 			state = ACTIVE
-			file = "assets/tab_left.png"
-			border = {8,2,8,8}
+			file = "assets/beos_tab_left.png"
+			border = {2, 0, 11, 11}
 			stretch	= TRUE
 			gap_side = RIGHT
 		}
@@ -82,8 +82,8 @@ style "notebook"
 		image 
 		{
 			function = EXTENSION
-			file = "assets/tab_left_checked.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_tab_checked_gtk2_left.png"
+			border = {2, 2, 11, 11}
 			stretch = TRUE
 			gap_side = RIGHT
 		}
@@ -95,8 +95,8 @@ style "notebook"
 		{
 			function = EXTENSION
 			state = ACTIVE
-			file = "assets/tab_right.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_tab_right.png"
+			border = {0, 2, 11, 11}
 			stretch	= TRUE
 			gap_side = LEFT
 		}
@@ -105,8 +105,8 @@ style "notebook"
 		image 
 		{
 			function = EXTENSION
-			file = "assets/tab_right_checked.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_tab_checked_gtk2_right.png"
+			border = {2, 2, 11, 11}
 			stretch	= TRUE
 			gap_side = LEFT
 		}
@@ -115,11 +115,11 @@ style "notebook"
 		image 
 		{
 			function = BOX_GAP
-			file = "assets/notebook.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_notebook.png"
+			border = {2, 2, 2, 2}
 			stretch	= TRUE
-			gap_file = "assets/tab_gap_top.png"
-                        gap_border = {1, 2, 0, 0}
+			gap_file = "assets/beos_tab_gap_top.png"
+                        gap_border = {1, 1, 0, 0}
 			gap_side = TOP			
 
 		}
@@ -128,11 +128,11 @@ style "notebook"
 		image 
 		{
 			function = BOX_GAP
-			file = "assets/notebook.png"
-			border = {8, 8, 8, 8}
+			file = "assets/beos_notebook.png"
+			border = {2, 2, 2, 2}
 			stretch	= TRUE
-			gap_file = "assets/tab_gap_bottom.png"
-			gap_border = {1, 2, 0, 0}
+			gap_file = "assets/beos_tab_gap_bottom.png"
+			gap_border = {1, 1, 0, 0}
 			gap_side = BOTTOM
       	}
 
@@ -140,11 +140,11 @@ style "notebook"
 		image 
 		{
 			function = BOX_GAP
-			file = "assets/notebook.png"
-			border = {3, 3, 3, 3}
+			file = "assets/beos_notebook.png"
+			border = {2, 2, 2, 2}
 			stretch	= TRUE
-			gap_file = "assets/tab_gap_left.png"
-			gap_border = {0, 0, 3, 2}
+			gap_file = "assets/beos_tab_gap_left.png"
+			gap_border = {0, 0, 1, 1}
 			gap_side = LEFT
       	}
     
@@ -152,11 +152,11 @@ style "notebook"
 		image 
 		{
 			function = BOX_GAP
-			file = "assets/notebook.png" 
-			border = {8, 8, 8, 8}
+			file = "assets/beos_notebook.png" 
+			border = {2, 2, 2, 2}
 			stretch	= TRUE
-			gap_file = "assets/tab_gap_right.png"
-			gap_border = {0, 0, 8, 8}
+			gap_file = "assets/beos_tab_gap_right.png"
+			gap_border = {0, 0, 1, 1}
 			gap_side = RIGHT
 		}
 
